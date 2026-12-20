@@ -161,7 +161,7 @@ def test_the_tab_is_called_after_the_window_in_use(visit):
     tab = page.locator(".tab.on")
     for name in ("bash", "claude", "view"):
         page.locator(f"#tree [data-go={name}]").click()
-        assert tab.inner_text().split() == [name, "+3"]
+        assert tab.inner_text().split() == [name]
     circle = tab.locator("[data-agent]")
     page.locator("#tree [data-agent].needs").wait_for()
     assert circle.get_attribute("aria-label") == "needs you"
