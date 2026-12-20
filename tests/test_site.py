@@ -123,6 +123,18 @@ def test_arrow_keys_move_a_pane(visit):
     assert rect(page, "files") == files
 
 
+def test_tree_leads_to_the_windows_and_folds(visit):
+    page = visit()
+    for name in ("bash", "view", "claude"):
+        page.locator(f"#tree [data-go={name}]").click()
+        assert "on" in page.locator(f"#p-{name}").get_attribute("class").split()
+        assert page.locator("#tree [aria-current=true]").get_attribute("data-go") == name
+    page.locator("#fold").click()
+    assert page.locator("#tree li:visible").count() == 1  # the agent
+    page.locator("#fold").click()
+    assert page.locator("#tree li:visible").count() == 4
+
+
 def test_files_open_beside(visit):
     page = visit()
     page.get_by_role("button", name="den.py").click()

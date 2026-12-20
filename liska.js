@@ -46,7 +46,21 @@
   const change = (node, name, to) => typeof node === "string" ? (node === name ? to : node)
     : { ...node, a: change(node.a, name, to), b: change(node.b, name, to) };
 
-  const focus = (name) => { for (const p of area.querySelectorAll(".pane")) p.classList.toggle("on", p.id === `p-${name}`); };
+  const lines = [...document.querySelectorAll("[data-go]")];
+  const focus = (name) => {
+    for (const p of area.querySelectorAll(".pane")) p.classList.toggle("on", p.id === `p-${name}`);
+    for (const line of lines) line.setAttribute("aria-current", line.dataset.go === name);
+  };
+  // The tree in the sidebar: a line leads to its window, the mark folds the card.
+  for (const line of lines) line.onclick = () => focus(line.dataset.go);
+  const fold = $("fold");
+  fold.onclick = () => {
+    const open = fold.getAttribute("aria-expanded") !== "true";
+    fold.setAttribute("aria-expanded", open);
+    fold.firstElementChild.textContent = open ? "▾" : "▸";
+    // Folded, only the agents stay.
+    for (const line of lines) line.parentElement.hidden = !open && !line.querySelector(".dot");
+  };
   const move = (name, target, side) => {
     if (name === target) return;
     if (side === "swap") {
