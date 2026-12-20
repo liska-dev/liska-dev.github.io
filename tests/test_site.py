@@ -135,6 +135,17 @@ def test_tree_leads_to_the_windows_and_folds(visit):
     assert page.locator("#tree li:visible").count() == 4
 
 
+def test_the_sidebar_has_the_frame_of_a_window(visit):
+    page = visit()
+    look = lambda node: page.locator(node).evaluate("e => { const s = getComputedStyle(e); return [s.borderTopWidth, s.borderTopStyle, s.borderRadius, s.backgroundColor, s.borderTopColor] }")
+    assert look(".side") == look("#p-view")
+    inside = page.locator(".side").bounding_box()
+    page.locator("#waiting").wait_for()
+    words = [page.locator(where).bounding_box() for where in (".line b", "#waiting", ".line.last span >> nth=1")]
+    assert all(inside["x"] < w["x"] and w["x"] + w["width"] < inside["x"] + inside["width"] for w in words)
+    assert words[0]["x"] + words[0]["width"] <= words[1]["x"]
+
+
 def test_files_open_beside(visit):
     page = visit()
     page.get_by_role("button", name="den.py").click()
