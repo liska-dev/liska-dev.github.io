@@ -136,7 +136,12 @@ def test_the_fox_looks_up_when_the_agent_asks(visit):
     assert state.inner_text() == "working" and "watching" not in stage.get_attribute("class")
     wait_until(lambda: state.inner_text() == "needs you", "the question")
     assert "watching" in stage.get_attribute("class")
+    # As in Liska: its card is red, and the line above the cards leads to it.
+    assert "needs" in page.locator("#den").get_attribute("class")
+    page.get_by_role("button", name="1 needs you").click()
+    assert "on" in page.locator("#p-claude").get_attribute("class").split()
     page.get_by_role("button", name="Yes").click()
+    assert page.locator("#waiting").is_hidden()
     assert state.inner_text() == "working" and "watching" not in stage.get_attribute("class")
     wait_until(lambda: state.inner_text() == "done", "the answer")
 

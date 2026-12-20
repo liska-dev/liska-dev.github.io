@@ -121,6 +121,7 @@
     for (const el of document.querySelectorAll("[data-state]")) { el.textContent = word; el.className = look; }
     for (const el of document.querySelectorAll("[data-agent]")) el.className = `dot ${look}`;
     say.textContent = text; say.className = look; answer.hidden = !ask; stage.classList.toggle("watching", ask);
+    $("waiting").hidden = !ask; $("den").classList.toggle("needs", ask);
   };
   const work = (text, then, wait) => { clearTimeout(timer); state("working", "working", text); timer = setTimeout(then, wait); };
   const ask = () => state("needs you", "needs", "done() crashes when the den is empty. Return nothing instead?", true);
@@ -129,6 +130,8 @@
     const reply = event.target.dataset.say;
     if (reply) work(reply === "yes" ? "Changing den.py…" : "Leaving it as it is…", () => state("done", "done", reply === "yes" ? "Done. An empty den is fine now." : "Done. Nothing was changed."), 2200);
   };
+
+  $("waiting").onclick = () => { focus("claude"); answer.querySelector("button").focus(); };
 
   const reset = () => { tree = start(); draw(); focus("files"); open(files[0]); begin(); };
   $("reset").onclick = () => { reset(); told.textContent = "Back to the start."; };

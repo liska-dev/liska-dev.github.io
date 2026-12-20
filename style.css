@@ -81,14 +81,17 @@ button { font: inherit; font-variation-settings: inherit; color: inherit; cursor
 .tab { padding: 1px 16px; border-radius: 99px; color: var(--soft); background: var(--ground); }
 .tab.on { background: var(--accent); color: var(--on-accent); font-weight: 600; } .plus { color: var(--muted); }
 .body { display: grid; grid-template-columns: 210px 1fr; gap: 6px; }
-.side { display: grid; grid-template-rows: 1fr 1fr; gap: 14px; padding-top: 8px; }
+.side { display: flex; flex-direction: column; gap: 18px; }
+.line { display: flex; justify-content: space-between; margin: 0 6px -4px; color: var(--muted); white-space: nowrap; } .line.last { margin: auto 6px 4px; }
+#waiting { border: 0; background: none; padding: 0; color: var(--red); font-weight: 700; } #waiting[hidden] { display: none; }
 .card, .pane { border: 1.5px solid var(--frame); border-radius: 10px; }
-.card { position: relative; padding: 14px 6px 6px; }
+.card { position: relative; padding: 12px 10px 6px; min-height: 22px; transition: border-color .2s; }
+.card.on { border-color: var(--accent); } .card.on .cap:first-child { color: var(--accent); } .card.needs { border-color: var(--red); color: var(--ink); }
+.card .cap.branch { left: auto; right: 14px; font-weight: 400; }
+.agent { display: flex; align-items: center; gap: 8px; margin: 0; } .agent span { margin-left: auto; }
 .card .cap, .name { position: absolute; top: -.8em; left: 14px; margin: 0; padding: 0 8px; background: var(--term); color: var(--muted); font: 600 14px/1.5 Recursive, monospace; font-variation-settings: "CASL" 0, "MONO" 1; letter-spacing: 0; }
-.card ul, .list { list-style: none; margin: 0; padding: 0; }
-.card li { padding: 3px 8px 3px 26px; position: relative; border-radius: 6px; } .card li.on { background: var(--row); }
-.card small { display: block; font-size: 13px; color: var(--muted); }
-.dot { position: absolute; left: 9px; top: 10px; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.list { list-style: none; margin: 0; padding: 0; }
+.dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
 .working, .yellow, .gold { color: var(--yellow); } .needs, .red { color: var(--red); } .done, .teal { color: var(--teal); } .idle, .green { color: var(--green); }
 
 .panes { position: relative; height: 470px; }
