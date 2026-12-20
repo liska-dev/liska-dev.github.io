@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liska: shells, agents and files in one terminal</title>
+<meta name="description" content="Liska is a light terminal multiplexer for Windows and Linux. Run shells, AI coding agents, a file manager, git and an editor side by side.">
+<link rel="canonical" href="https://liska-dev.github.io/">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Liska, a light terminal for shells, agents and files">
+<meta property="og:description" content="Liška is Czech for fox. A terminal multiplexer for Windows and Linux.">
+<meta property="og:url" content="https://liska-dev.github.io/">
+<meta property="og:image" content="https://liska-dev.github.io/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#181818">
+<link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("liska-theme") || "dark" } catch {}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar">
+  <a class="home" href="#top"><img src="assets/logo.svg" alt="" width="32" height="32">liska</a>
+  <nav aria-label="On this page">
+    <a href="#panes">Panes</a>
+    <a href="#keys">Keys</a>
+    <a href="#get">Get it</a>
+    <a href="https://github.com/liska-dev/liska">GitHub</a>
+  </nav>
+  <button id="theme" type="button" aria-pressed="false">Snow theme</button>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="intro">
+    <h1>Liska keeps your shells, agents and files in one terminal.</h1>
+    <p>A light terminal multiplexer for Windows and Linux. Close the window and everything keeps running. <i lang="cs">Liška</i> is Czech for fox.</p>
+    <p class="act"><a class="pill go" href="#get">Build it from source</a> <a class="pill" href="https://github.com/liska-dev/liska">See the code</a></p>
+    <p class="small">Early development: there are no ready-made downloads yet.</p>
+  </div>
+
+  <div class="stage">
+    <svg class="land" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="far" d="M0 470C180 400 330 440 520 410S900 330 1120 390 1330 360 1440 380V700H0Z"/>
+      <path class="mid" d="M0 560C220 480 420 560 660 510S1080 450 1440 520V700H0Z"/>
+      <path class="near" d="M0 640C260 590 520 650 800 610S1220 580 1440 620V700H0Z"/>
+    </svg>
+    <div class="disc"></div>
+    <svg class="fox" viewBox="60 60 620 372" aria-hidden="true">
+      <g class="tail">
+        <path fill="#c27138" d="M380 430C470 430 520 400 548 340 566 300 600 280 640 296 676 312 680 356 654 390 630 420 590 432 540 432Z"/>
+        <path fill="#e9e8db" d="M600 290C640 276 680 306 678 348 660 336 640 340 628 326 618 316 604 312 600 290Z"/>
+      </g>
+      <g class="head" stroke-linejoin="round" stroke-width="10">
+        <path d="M132 84L108 250L232 186Z" fill="#db8b43" stroke="#db8b43"/>
+        <path d="M380 84L404 250L280 186Z" fill="#c27138" stroke="#c27138"/>
+        <path d="M132 84L127 126L166 112Z" fill="#2d2c2c" stroke="#2d2c2c"/>
+        <path d="M380 84L385 126L346 112Z" fill="#2d2c2c" stroke="#2d2c2c"/>
+        <path d="M148 138L138 214L196 184Z" fill="#f0d070" stroke="#f0d070" stroke-width="6"/>
+        <path d="M364 138L374 214L316 184Z" fill="#d6b060" stroke="#d6b060" stroke-width="6"/>
+        <path d="M256 176L210 184L108 250L92 290L256 424Z" fill="#db8b43" stroke="#db8b43"/>
+        <path d="M256 176L302 184L404 250L420 290L256 424Z" fill="#c27138" stroke="#c27138"/>
+        <path d="M92 290L196 306L256 424Z" fill="#e9e8db" stroke="#e9e8db"/>
+        <path d="M420 290L316 306L256 424Z" fill="#d0c9b8" stroke="#d0c9b8"/>
+        <path d="M256 250L222 322L240 372H256Z" fill="#e8b07a"/>
+        <path d="M256 250L290 322L272 372H256Z" fill="#db8b43"/>
+        <path d="M226 366H256V430L249 423Z" fill="#e9e8db"/>
+        <path d="M286 366H256V424Z" fill="#d0c9b8"/>
+        <g class="calm" fill="#181818"><path d="M158 262Q186 250 208 276Q180 286 158 262Z"/><path d="M354 262Q326 250 304 276Q332 286 354 262Z"/></g>
+        <g class="alert"><circle cx="184" cy="266" r="21" fill="#f0d070"/><circle cx="328" cy="266" r="21" fill="#f0d070"/><circle cx="187" cy="268" r="11" fill="#181818"/><circle cx="325" cy="268" r="11" fill="#181818"/></g>
+        <rect x="236" y="346" width="40" height="48" rx="6" fill="#181818"/>
+      </g>
+    </svg>
+
+    <div class="window" id="demo">
+      <div class="tabs"><span class="tab on">1</span><span class="tab">build</span><span class="plus">+</span></div>
+      <div class="body">
+        <div class="side">
+          <section class="card"><p class="cap">workspaces</p>
+            <ul><li class="on"><b class="dot" data-agent></b>den<small>main</small></li><li><b class="dot idle"></b>burrow</li></ul></section>
+          <section class="card"><p class="cap">agents</p>
+            <ul><li><b class="dot" data-agent></b>den<small><span data-state>working</span> · claude</small></li><li><b class="dot idle"></b>burrow<small><span class="idle">idle</span> · codex</small></li></ul></section>
+        </div>
+        <div class="panes" id="panes-demo">
+          <section class="pane" id="p-bash"><button class="name" type="button">bash</button><div class="in"><pre>$ git status --short
+<span class="red"> M</span> den.py
+<span class="red">??</span> ideas.md
+$ python3 test_den.py
+Ran 2 tests in 0.000s
+
+OK
+$ <span class="cur"> </span></pre></div></section>
+          <section class="pane" id="p-claude"><button class="name" type="button">claude</button><div class="in"><pre>&gt; make done() safe on an empty den
+</pre><p id="say" role="status">Thinking…</p><p id="answer" hidden><button type="button" data-say="yes">Yes</button> <button type="button" data-say="no">No</button></p></div></section>
+          <section class="pane" id="p-files"><button class="name" type="button">files</button><div class="in"><p class="path">~/den</p>
+            <ul class="list"><li><button type="button" data-file="readme" aria-pressed="true">README.md</button></li><li><button class="gold" type="button" data-file="den">den.py</button></li><li><button class="green" type="button" data-file="ideas">ideas.md</button></li><li><button type="button" data-file="notes">notes.md</button></li></ul></div></section>
+          <section class="pane" id="p-view"><button class="name" type="button">view</button><div class="in"><p class="path" id="shown">~/den/README.md</p><div id="page"></div></div></section>
+          <div class="drop" id="drop" hidden></div>
+        </div>
+      </div>
+    </div>
+    <svg class="fox front" viewBox="60 60 620 372" aria-hidden="true"><path fill="#4e4138" d="M112 398H176V424A24 24 0 0 1 152 448H136A24 24 0 0 1 112 424ZM336 398H400V424A24 24 0 0 1 376 448H360A24 24 0 0 1 336 424Z"/><path stroke="#181818" stroke-width="4" stroke-linecap="round" d="M134 430V446M154 430V446M358 430V446M378 430V446"/></svg>
+    <p class="hint"><span id="told" role="status">Try it: drag a pane by its name, open a file, and answer the agent when the fox looks up.</span> <button id="reset" type="button">Start over</button></p>
+    <p class="small">This is a small imitation that runs in your browser. The pictures further down are the real program; the agent in them is a stand-in.</p>
+    <noscript><img src="assets/hero.png" width="2400" height="1192" alt="Liska with a shell, an agent, the file manager and a rendered README side by side"></noscript>
+  </div>
+</section>
+
+<section class="band sun">
+  <h2>Light enough to leave open all day</h2>
+  <dl class="figures">
+    <div><dt>to start, from nothing</dt><dd>0.11 s</dd><dd class="also">0.34 s on Windows</dd></div>
+    <div><dt>of memory, with ten panes open</dt><dd>33 MB</dd><dd class="also">52 MB on Windows</dd></div>
+    <div><dt>to come back to those ten panes</dt><dd>0.02 s</dd><dd class="also">0.12 s on Windows</dd></div>
+  </dl>
+  <p>Large figures are Linux in WSL. Both were measured on one computer on 18 December 2026, and count Liska itself, not the programs in the panes.</p>
+</section>
+
+<section class="band" id="panes">
+  <h2>What can live in a pane</h2>
+  <div class="two">
+    <div>
+      <h3>Any shell you have</h3>
+      <p>PowerShell, Command Prompt, Git Bash, WSL, bash, zsh. Liska finds them on the first start, and you pick one for each new pane.</p>
+      <h3>Your agents, with their state</h3>
+      <p>Liska recognises about twenty agent programs, among them Claude Code, Codex, Gemini CLI, Copilot, Cursor and opencode. The sidebar says which one is <b class="t yellow">working</b>, <b class="t red">needs you</b>, is <b class="t teal">done</b> or <b class="t green">idle</b>, in every workspace.</p>
+    </div>
+    <div>
+      <h3>Tools that come with it</h3>
+      <table>
+        <thead><tr><th>Type</th><th>To</th></tr></thead>
+        <tbody>
+          <tr><td><code>liska files</code></td><td>Browse, copy, move, rename and delete</td></tr>
+          <tr><td><code>liska git</code></td><td>Stage, commit and read diffs</td></tr>
+          <tr><td><code>liska edit</code></td><td>Edit with syntax colours, or in your own editor</td></tr>
+          <tr><td><code>liska view</code></td><td>Read markdown, with tables and links</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <figure>
+    <img src="assets/git.png" width="2164" height="872" loading="lazy" alt="Liska's git pane with one changed file selected, and its diff in the pane beside it">
+    <figcaption>Select a changed file and its diff opens beside it.</figcaption>
+  </figure>
+</section>
+
+<section class="band dusk" id="keys">
+  <div class="two wide">
+    <div>
+      <h2>One key to find the rest</h2>
+      <p>Press <kbd>ctrl</kbd> <kbd>b</kbd>, let go, then <kbd>a</kbd>. The command palette lists every action and its shortcut, so there is nothing to learn first.</p>
+      <ul class="keys">
+        <li><kbd>v</kbd> <kbd>-</kbd><span>Split right, split down</span></li>
+        <li><kbd>shift</kbd> <kbd>v</kbd><span>New pane with a shell of your choice</span></li>
+        <li><kbd>f</kbd><span>File manager in this folder</span></li>
+        <li><kbd>z</kbd><span>Zoom the pane</span></li>
+        <li><kbd>s</kbd><span>Settings and 20 themes</span></li>
+        <li><kbd>q</kbd><span>Leave; everything keeps running</span></li>
+      </ul>
+      <p class="small">All of these come after <kbd>ctrl</kbd> <kbd>b</kbd>.</p>
+    </div>
+    <figure><img src="assets/palette.png" width="1794" height="936" loading="lazy" alt="Liska's command palette with 53 actions and their shortcuts"></figure>
+  </div>
+</section>
+
+<section class="band" id="get">
+  <h2>Get Liska</h2>
+  <div class="two">
+    <div>
+      <p>Build it from source. You need <a href="https://rustup.rs">Rust</a> and <a href="https://ziglang.org/download/">Zig 0.16.0</a>; on Windows, also the Visual Studio Build Tools.</p>
+      <div class="pick" role="group" aria-label="Your system"><button type="button" data-os="linux" aria-pressed="true">Linux</button><button type="button" data-os="windows" aria-pressed="false">Windows</button></div>
+      <div class="code"><button id="copy" type="button">Copy</button>
+<pre id="linux"><code>git clone https://github.com/liska-dev/liska.git
+cd liska
+cargo build --release
+(cd tools &amp;&amp; cargo build --release)
+cp tools/target/release/liska-tools target/release/
+./target/release/liska</code></pre>
+<pre id="windows" hidden><code>git clone https://github.com/liska-dev/liska.git
+cd liska
+cargo build --release
+cd tools; cargo build --release; cd ..
+copy tools\target\release\liska-tools.exe target\release\
+.\target\release\liska.exe</code></pre></div>
+    </div>
+    <div>
+      <h3>Before you try it</h3>
+      <ul class="plain">
+        <li>Liska is young and has not had much daily use.</li>
+        <li>Agent states are tested with a stand-in, on Linux. Real agents, and agents on Windows, still need testing.</li>
+        <li>It has never been built on macOS.</li>
+        <li>Not in it for now: floating panes, plugins, remote machines, and push or pull from the git pane.</li>
+      </ul>
+      <p>Found a problem? <a href="https://github.com/liska-dev/liska/issues">Tell us on GitHub</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band foot">
+  <img src="assets/logo.svg" alt="" width="72" height="72">
+  <p>Liska is open source under the <a href="https://github.com/liska-dev/liska/blob/main/LICENSE">Apache License 2.0</a>. It is a fork of <a href="https://github.com/ogulcancelik/herdr">herdr</a>, and its tools are built on <a href="https://github.com/termide/termide">termide</a>. Neither project is involved in Liska.</p>
+  <p class="small">This page sets no cookies and loads nothing from anywhere else. Set in <a href="https://github.com/arrowtype/recursive">Recursive</a>.</p>
+</footer>
+
+<template id="f-readme"><h4>Den</h4><p>A to-do list for foxes, <b>in one file</b>.</p><table><tr><th>Command</th><th>Does</th></tr><tr><td class="green">add</td><td>Remember something</td></tr><tr><td class="green">done</td><td>Forget it again</td></tr></table><ul><li>No cloud</li><li>No account</li></ul></template>
+<template id="f-den"><pre><span class="gold">class</span> Den:
+    <span class="gold">def</span> __init__(self):
+        self.items = []
+
+    <span class="gold">def</span> add(self, text):
+        self.items.append(text.strip())
+        <span class="gold">return</span> len(self.items)
+
+    <span class="gold">def</span> done(self, number):
+        <span class="gold">return</span> self.items.pop(number - 1)</pre></template>
+<template id="f-ideas"><h4>Ideas</h4><ul><li>A second door</li><li>Fewer hens, better hens</li></ul></template>
+<template id="f-notes"><h4>Notes</h4><p>Hens sleep at nine.</p></template>
+<script src="liska.js"></script>
+</body>
+</html>
