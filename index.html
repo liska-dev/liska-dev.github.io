@@ -80,8 +80,8 @@
         <div class="side">
           <p class="line"><b>workspaces</b><button id="waiting" type="button" hidden>● 1 needs you</button></p>
           <section class="card on" id="den"><button class="cap" id="fold" type="button" aria-expanded="true" aria-controls="tree"><i>▾</i> den</button><p class="cap branch">main</p>
-            <ul class="tree" id="tree"><li><button type="button" data-go="bash">bash</button></li><li><button type="button" data-go="claude"><b class="dot" data-agent></b>claude<span data-state>working</span></button></li><li><button type="button" data-go="files">files</button></li><li><button type="button" data-go="view">view</button></li></ul></section>
-          <section class="card"><p class="cap"><i>▸</i> burrow</p><p class="cap branch">dev</p><p class="agent"><b class="dot idle"></b>codex<span class="idle">idle</span></p><p class="agent quiet">3 windows</p></section>
+            <ul class="tree" id="tree"><li><button type="button" data-go="bash">bash</button></li><li><button type="button" data-go="claude"><b class="dot working" role="img" aria-label="working" data-agent></b>claude</button></li><li><button type="button" data-go="files">files</button></li><li><button type="button" data-go="view">view</button></li></ul></section>
+          <section class="card"><p class="cap"><i>▸</i> burrow</p><p class="cap branch">dev</p><p class="agent"><b class="dot idle" role="img" aria-label="idle"></b>codex</p><p class="agent quiet">3 windows</p></section>
           <section class="card"><p class="cap"><i>▸</i> attic</p><p class="cap branch">main</p><p class="agent quiet">1 window</p></section>
           <p class="line last">+ new<span>menu&nbsp; «</span></p>
         </div>
@@ -127,7 +127,7 @@ $ <span class="cur"> </span></pre></div></section>
       <h3>Any shell you have</h3>
       <p>PowerShell, Command Prompt, Git Bash, WSL, bash, zsh. Liska finds them on the first start, and you pick one for each new pane.</p>
       <h3>Your agents, with their state</h3>
-      <p>Liska recognises about twenty agent programs, among them Claude Code, Codex, Gemini CLI, Copilot, Cursor and opencode. Every workspace is a card in the sidebar, and says which agent in it is <b class="t yellow">working</b>, <b class="t red">needs you</b>, is <b class="t teal">done</b> or <b class="t green">idle</b>. When one needs you, its card turns red. The card you are in is a tree of its tabs and windows, so any of them is one click away.</p>
+      <p>Liska recognises about twenty agent programs, among them Claude Code, Codex, Gemini CLI, Copilot, Cursor and opencode. Every workspace is a card in the sidebar, and the circle of an agent says whether it <b class="t red"><i class="dot needs"></i>needs you</b>, is <b class="t yellow"><i class="dot working"></i>working</b>, <b class="t teal"><i class="dot done"></i>done</b> or <b class="t green"><i class="dot idle"></i>idle</b>. When one needs you, its card turns red. The card you are in is a tree of its tabs and windows, so any of them is one click away.</p>
     </div>
     <div>
       <h3>Tools that come with it</h3>

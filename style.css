@@ -95,7 +95,9 @@ button.cap { border: 0; cursor: pointer; } button.cap::before { content: ""; pos
 .agent { display: flex; align-items: center; gap: 8px; margin: 0; padding: 2px 6px; } .agent span { margin-left: auto; }
 .card .cap, .name { position: absolute; top: -.8em; left: 14px; margin: 0; padding: 0 8px; background: var(--term); color: var(--muted); font: 600 14px/1.5 Recursive, monospace; font-variation-settings: "CASL" 0, "MONO" 1; letter-spacing: 0; }
 .list { list-style: none; margin: 0; padding: 0; }
-.dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.dot { flex: none; box-sizing: border-box; width: 11px; height: 11px; border: 1.5px solid; border-radius: 50%; background: currentColor; }
+.dot.working { background: linear-gradient(90deg, currentColor 50%, transparent 50%); } .dot.done { background: radial-gradient(circle, currentColor 2px, transparent 2.6px); } .dot.idle { background: none; }
+.t .dot { display: inline-block; margin-right: 6px; }
 .working, .yellow, .gold { color: var(--yellow); } .needs, .red { color: var(--red); } .done, .teal { color: var(--teal); } .idle, .green { color: var(--green); }
 
 .panes { position: relative; height: 470px; }

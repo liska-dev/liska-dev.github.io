@@ -132,8 +132,7 @@
   const say = $("say"), answer = $("answer"), stage = document.querySelector(".stage");
   let timer;
   const state = (word, look, text, ask = false) => {
-    for (const el of document.querySelectorAll("[data-state]")) { el.textContent = word; el.className = look; }
-    for (const el of document.querySelectorAll("[data-agent]")) el.className = `dot ${look}`;
+    for (const el of document.querySelectorAll("[data-agent]")) { el.className = `dot ${look}`; el.setAttribute("aria-label", word); }
     say.textContent = text; say.className = look; answer.hidden = !ask; stage.classList.toggle("watching", ask);
     $("waiting").hidden = !ask; $("den").classList.toggle("needs", ask);
   };

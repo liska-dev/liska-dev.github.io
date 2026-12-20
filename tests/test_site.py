@@ -144,9 +144,9 @@ def test_files_open_beside(visit):
 
 def test_the_fox_looks_up_when_the_agent_asks(visit):
     page = visit()
-    stage, state = page.locator(".stage"), page.locator("[data-state]")
-    assert state.inner_text() == "working" and "watching" not in stage.get_attribute("class")
-    wait_until(lambda: state.inner_text() == "needs you", "the question")
+    stage, state = page.locator(".stage"), page.locator("[data-agent]")
+    assert state.get_attribute("aria-label") == "working" and "watching" not in stage.get_attribute("class")
+    wait_until(lambda: state.get_attribute("aria-label") == "needs you", "the question")
     assert "watching" in stage.get_attribute("class")
     # As in Liska: its card is red, and the line above the cards leads to it.
     assert "needs" in page.locator("#den").get_attribute("class")
@@ -154,8 +154,8 @@ def test_the_fox_looks_up_when_the_agent_asks(visit):
     assert "on" in page.locator("#p-claude").get_attribute("class").split()
     page.get_by_role("button", name="Yes").click()
     assert page.locator("#waiting").is_hidden()
-    assert state.inner_text() == "working" and "watching" not in stage.get_attribute("class")
-    wait_until(lambda: state.inner_text() == "done", "the answer")
+    assert state.get_attribute("aria-label") == "working" and "watching" not in stage.get_attribute("class")
+    wait_until(lambda: state.get_attribute("aria-label") == "done", "the answer")
 
 
 def test_theme_is_remembered(visit):
