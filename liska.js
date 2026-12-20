@@ -564,16 +564,17 @@
     },
   };
 
-  // The install box.
+  // The install box: the command for your system first, a copy button for every command.
   const systems = [...document.querySelectorAll("[data-os]")];
   const choose = (os) => { for (const b of systems) { b.setAttribute("aria-pressed", b.dataset.os === os); $(b.dataset.os).hidden = b.dataset.os !== os; } };
   for (const b of systems) b.onclick = () => choose(b.dataset.os);
-  if (/Windows/.test(navigator.userAgent)) choose("windows");
-  const copy = $("copy");
-  copy.onclick = async () => {
-    const code = document.querySelector(".code pre:not([hidden])");
-    try { await navigator.clipboard.writeText(code.textContent); copy.textContent = "Copied"; }
-    catch { getSelection().selectAllChildren(code); copy.textContent = "Press ctrl+c"; }
-    setTimeout(() => { copy.textContent = "Copy"; }, 2000);
-  };
+  choose(/Windows/.test(navigator.userAgent) ? "windows" : /Mac OS X|Macintosh/.test(navigator.userAgent) ? "macos" : "linux");
+  for (const copy of document.querySelectorAll(".copy")) {
+    copy.onclick = async () => {
+      const code = copy.parentElement.querySelector("pre");
+      try { await navigator.clipboard.writeText(code.textContent); copy.textContent = "Copied"; }
+      catch { getSelection().selectAllChildren(code); copy.textContent = "Press ctrl+c"; }
+      setTimeout(() => { copy.textContent = "Copy"; }, 2000);
+    };
+  }
 }

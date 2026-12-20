@@ -153,7 +153,9 @@ kbd { display: inline-block; min-width: 30px; text-align: center; padding: 1px 9
 .pick button { border: 0; background: none; border-radius: 99px; padding: 8px 20px; min-height: 42px; } .pick [aria-pressed=true] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
 .code { position: relative; border: 1.5px solid var(--frame); border-radius: 12px; background: var(--term); }
 .code pre { margin: 0; padding: 54px 20px 20px; overflow-x: auto; font-size: 15px; line-height: 1.7; }
-#copy { position: absolute; top: 8px; right: 8px; border: 0; border-radius: 99px; background: var(--raised); padding: 8px 18px; min-height: 40px; font-size: 15px; } #copy:hover { background: var(--accent); color: var(--on-accent); }
+.copy { position: absolute; top: 8px; right: 8px; border: 0; border-radius: 99px; background: var(--raised); padding: 8px 18px; min-height: 40px; font-size: 15px; } .copy:hover { background: var(--accent); color: var(--on-accent); }
+.os p { margin-bottom: 10px; } .os .code { margin-bottom: 16px; } .os .code pre { padding: 18px 110px 18px 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.source { margin-top: 20px; } .source summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 6px 0; } .source .code pre { padding-top: 54px; }
 .plain { margin: 0 0 20px; padding-left: 20px; } .plain li { margin-bottom: 10px; } .plain li::marker { color: var(--accent); }
 .foot { background: var(--raised); display: grid; grid-template-columns: 72px 1fr; gap: 6px 28px; padding-block: 48px; align-items: start; } .foot img { grid-row: span 2; } .foot p { margin: 0; max-width: 78ch; } .foot .small { color: var(--soft); }
 

@@ -1,0 +1,56 @@
+# Tests the page and the install scripts on every pull request and every push to
+# main: the page and install.sh on Linux, install.sh on macOS (its tools differ),
+# and install.ps1 in Windows PowerShell. A pull request is merged only when this passes.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  page:
+    name: Page and install.sh on Linux
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the test tools
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet -r tests/requirements.txt
+          .venv/bin/playwright install --with-deps chromium > /dev/null
+      - name: Tests
+        run: .venv/bin/pytest -n 4 tests
+
+  scripts:
+    name: Install scripts on ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS
+            os: macos-15
+            python: python3
+          - name: Windows
+            os: windows-2022
+            python: python
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Tests
+        run: |
+          ${{ matrix.python }} -m venv .venv
+          py=.venv/bin/python; [ -x .venv/Scripts/python.exe ] && py=.venv/Scripts/python.exe
+          "$py" -m pip install --quiet pytest
+          "$py" -m pytest -v tests/test_install.py
