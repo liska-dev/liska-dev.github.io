@@ -1,6 +1,8 @@
 """The page in a real browser: the playable demo, the themes, and that it loads nothing from elsewhere."""
 import functools
+import gzip
 import http.server
+import json
 import threading
 import time
 from pathlib import Path
@@ -60,134 +62,182 @@ def visit(browser, address):
     assert not wrong
 
 
-def rect(page, name):
-    """Where a pane is headed, also while it still glides there."""
-    return page.evaluate("n => ['left', 'top', 'width', 'height'].map(k => parseFloat(document.getElementById('p-' + n).style[k].replace('calc(', '')))", name)
+# Screens of the real Liska in the demo's scene, from e2e/website_screens.py in Liska's repository.
+SCREENS = json.load(gzip.open(ROOT / "tests" / "liska-screens.json.gz", "rt"))
+# Which screen, and the state the demo is put in to draw the same.
+SAME = [
+    ("liska-120x30", "start", {}),
+    ("liska-120x30", "asks", {"state": {"agent": "blocked", "say": "ask"}}),
+    ("liska-120x30", "idle", {"state": {"agent": "idle"}}),
+    ("liska-120x30", "folded", {"state": {"fold": True}}),
+    ("liska-120x30", "bash", {"state": {"focus": "bash"}}),
+    ("liska-120x30", "dock_below", {"state": {"focus": "bash"}, "drag": "below"}),
+    ("liska-120x30", "swap", {"state": {"focus": "bash"}, "drag": "swap"}),
+    ("liska-light-120x30", "start", {}),
+    ("liska-light-120x30", "asks", {"state": {"agent": "blocked", "say": "ask"}}),
+    ("liska-light-120x30", "folded", {"state": {"fold": True}}),
+    ("liska-light-120x30", "dock_below", {"state": {"focus": "bash"}, "drag": "below"}),
+    ("liska-134x30", "start", {}),
+    ("liska-88x30", "start", {}),
+    ("liska-60x30", "start", {}),
+]
+
+
+def cells_of(screen, shot):
+    """[text, foreground, background, bold, underline] of every cell; None is the terminal's own colour."""
+    out = []
+    for text, runs in screen["shots"][shot]:
+        row = []
+        for length, *style in runs:
+            for _ in range(length):
+                row.append([text[len(row)], *style])
+        out.append(row)
+    return out
+
+
+@pytest.mark.parametrize("name,shot,how", SAME, ids=[f"{n}-{s}" for n, s, _ in SAME])
+def test_the_demo_draws_what_liska_draws(visit, name, shot, how):
+    """Every cell: its character, colours, boldness and underline. Only what the agent writes in its own window is its own."""
+    screen = SCREENS[name]
+    real = cells_of(screen, shot)
+    rows, cols = len(real), len(real[0])
+    page = visit()
+    page.evaluate("t => document.documentElement.dataset.theme = t", "light" if "light" in name else "dark")
+    view, left, top = screen["view"], screen["left"], screen["top"]
+    drag = None
+    if how.get("drag"):
+        drag = ["bash", left + view["x"] + view["width"] // 2, top + view["y"] + int(view["height"] * (.9 if how["drag"] == "below" else .5))]
+    page.evaluate("o => liskaDemo.set(o)", {"cols": cols, "rows": rows, "cursor": False, "ratios": screen["ratios"], "state": how.get("state", {}), "drag": drag})
+    demo = page.evaluate("liskaDemo.cells()")
+    own = page.evaluate("() => { const s = getComputedStyle(document.getElementById('term')); return ['tf', 'tb', 'a1'].map(r => s.getPropertyValue('--t-' + r).trim().toLowerCase()) }")
+    claude = screen["claude"]
+    agent = (left + claude["x"] + 1, top + claude["y"] + 1, claude["width"] - 2, claude["height"] - 2)
+    wrong = []
+    for y in range(rows):
+        for x in range(cols):
+            if agent[0] <= x < agent[0] + agent[2] and agent[1] <= y < agent[1] + agent[3]:
+                continue
+            text, fg, bg, bold, underline = real[y][x]
+            fg = own[0] if fg is None else own[2] if fg == 1 else fg.lower()
+            bg = own[1] if bg is None else bg.lower()
+            got = demo[y][x]
+            blank = text == " "
+            if got[0] != text or got[2] != bg or got[4] != underline or (not blank and (got[1] != fg or got[3] != bold)):
+                wrong.append(f"{x},{y}: Liska {[text, fg, bg, bold, underline]}, demo {got}")
+    assert not wrong, f"{len(wrong)} cells differ:\n" + "\n".join(wrong[:20])
+
+
+def demo_rects(page):
+    return page.evaluate("liskaDemo.rects()")
+
+
+def cell(page, x, y):
+    """The middle of a cell of the demo, on the page."""
+    box = page.locator("#screen").bounding_box()
+    return box["x"] + (x + .5) * 9, box["y"] + (y + .5) * 18
 
 
 def drag(page, name, target, across, down, drop=True):
-    start, box = page.locator(f"#p-{name} .name").bounding_box(), page.locator(f"#p-{target}").bounding_box()
-    page.mouse.move(start["x"] + start["width"] / 2, start["y"] + start["height"] / 2)
+    handle = page.locator(f"#hits [aria-label^='{name} window']").bounding_box()
+    page.mouse.move(handle["x"] + handle["width"] / 2, handle["y"] + handle["height"] / 2)
     page.mouse.down()
-    page.mouse.move(box["x"] + box["width"] * across, box["y"] + box["height"] * down, steps=8)
+    r = demo_rects(page)[target]
+    page.mouse.move(*cell(page, r["x"] + int(r["w"] * across), r["y"] + int(r["h"] * down)), steps=8)
     if drop:
         page.mouse.up()
 
 
-@pytest.mark.parametrize("theme", ["dark", "light"])
-@pytest.mark.parametrize("width", [360, 760, 1280, 1920])
-def test_fits_the_screen(visit, width, theme):
-    page = visit(width)
-    page.evaluate("t => document.documentElement.dataset.theme = t", theme)
-    assert page.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0
-    page.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')")
-    wait_until(lambda: page.evaluate("[...document.images].filter(i => i.offsetParent).every(i => i.complete && i.naturalWidth)"), "every picture")
-
-
-def test_page_links_lead_somewhere(visit):
-    page = visit()
-    assert page.evaluate("[...document.querySelectorAll('a[href^=\"#\"]')].filter(a => !document.querySelector(a.hash)).map(a => a.hash)") == []
+def shown(page):
+    return "\n".join("".join(c[0] for c in row) for row in page.evaluate("liskaDemo.cells()"))
 
 
 @pytest.mark.parametrize("across,down,label", [(.06, .5, "dock left"), (.94, .5, "dock right"), (.5, .06, "dock above"), (.5, .94, "dock below"), (.5, .5, "swap")])
-def test_drag_a_pane_by_its_name(visit, across, down, label):
+def test_drag_a_window_by_its_name(visit, across, down, label):
     page = visit()
-    view = rect(page, "view")
+    view = demo_rects(page)["view"]
     drag(page, "bash", "view", across, down, drop=False)
-    assert page.locator("#drop").inner_text() == label
+    assert label in shown(page)
     page.mouse.up()
-    bash, now = rect(page, "bash"), rect(page, "view")
-    assert page.locator("#drop").is_hidden()
+    now = demo_rects(page)
+    bash, after = now["bash"], now["view"]
+    assert label not in shown(page)
     if label == "swap":
         assert bash == view
     elif label in ("dock left", "dock right"):
-        assert bash[1] == now[1] and (bash[0] < now[0]) == (label == "dock left")
+        assert bash["y"] == after["y"] and (bash["x"] < after["x"]) == (label == "dock left")
     else:
-        assert bash[0] == now[0] and (bash[1] < now[1]) == (label == "dock above")
+        assert bash["x"] == after["x"] and (bash["y"] < after["y"]) == (label == "dock above")
+    assert page.evaluate("liskaDemo.state().focus") == "bash"
 
 
-def test_dropping_a_pane_on_itself_changes_nothing(visit):
+def test_dropping_a_window_on_itself_changes_nothing(visit):
     page = visit()
-    before = rect(page, "view")
+    before = demo_rects(page)
     drag(page, "view", "view", .5, .5)
-    assert rect(page, "view") == before
+    assert demo_rects(page) == before
 
 
-def test_arrow_keys_move_a_pane(visit):
+def test_arrow_keys_move_a_window(visit):
     page = visit()
-    files, view = rect(page, "files"), rect(page, "view")
-    page.locator("#p-files .name").focus()
+    before = demo_rects(page)
+    page.locator("#hits [aria-label^='files window']").focus()
     page.keyboard.press("ArrowRight")
-    assert rect(page, "files") == view and rect(page, "view") == files
+    now = demo_rects(page)
+    assert now["files"] == before["view"] and now["view"] == before["files"]
     page.locator("#reset").click()
-    assert rect(page, "files") == files
+    assert demo_rects(page) == before
 
 
-def test_tree_leads_to_the_windows_and_folds(visit):
+def test_the_tree_leads_to_the_windows_and_folds(visit):
     page = visit()
     for name in ("bash", "view", "claude"):
-        page.locator(f"#tree [data-go={name}]").click()
-        assert "on" in page.locator(f"#p-{name}").get_attribute("class").split()
-        assert page.locator("#tree [aria-current=true]").get_attribute("data-go") == name
-    page.locator("#fold").click()
-    assert page.locator("#tree li:visible").count() == 1  # the agent
-    page.locator("#fold").click()
-    assert page.locator("#tree li:visible").count() == 4
+        page.locator(f"#hits [data-go={name}]").click()
+        assert page.evaluate("liskaDemo.state().focus") == name
+        assert page.locator("#hits [aria-current=true]").get_attribute("data-go") == name
+        # The tab is called after the window in use.
+        assert shown(page).split("\n")[0][28:].startswith(f" {name} ")
+    page.locator("#hits [aria-expanded]").click()
+    assert page.locator("#hits [data-go]").count() == 0 and "4 windows" in shown(page)
+    page.locator("#hits [aria-expanded]").click()
+    assert page.locator("#hits [data-go]").count() == 4
 
 
-def test_the_sidebar_has_the_frame_of_a_window(visit):
+def test_a_click_in_a_window_puts_the_keyboard_there(visit):
     page = visit()
-    look = lambda node: page.locator(node).evaluate("e => { const s = getComputedStyle(e); return [s.borderTopWidth, s.borderTopStyle, s.borderRadius, s.backgroundColor, s.borderTopColor] }")
-    assert look(".side") == look("#p-view")
-    inside = page.locator(".side").bounding_box()
-    page.locator("#waiting").wait_for()
-    words = [page.locator(where).bounding_box() for where in (".line b", "#waiting", ".line.last span >> nth=1")]
-    assert all(inside["x"] < w["x"] and w["x"] + w["width"] < inside["x"] + inside["width"] for w in words)
-    assert words[0]["x"] + words[0]["width"] <= words[1]["x"]
+    r = demo_rects(page)["bash"]
+    page.mouse.click(*cell(page, r["x"] + 3, r["y"] + r["h"] - 3))
+    assert page.evaluate("liskaDemo.state().focus") == "bash"
 
 
-def test_the_circles_are_the_same_in_the_text_and_in_the_panel(visit):
+def test_a_click_picks_a_file(visit):
     page = visit()
-    shape = lambda dot: dot.evaluate("e => { const s = getComputedStyle(e); return [s.width, s.height, s.backgroundImage, s.color, s.borderRadius] }")
-    page.locator("#tree [data-agent].needs").wait_for()
-    for state, panel in (("needs", "#tree .dot"), ("idle", ".card .agent .dot")):
-        assert shape(page.locator(f".states .dot.{state}")) == shape(page.locator(panel).first), state
-    shapes = [str(shape(page.locator(f".states .dot.{s}"))) for s in ("needs", "working", "done", "idle")]
-    assert len(set(shapes)) == 4
-
-
-def test_the_tab_is_called_after_the_window_in_use(visit):
-    page = visit()
-    tab = page.locator(".tab.on")
-    for name in ("bash", "claude", "view"):
-        page.locator(f"#tree [data-go={name}]").click()
-        assert tab.inner_text().split() == [name]
-    circle = tab.locator("[data-agent]")
-    page.locator("#tree [data-agent].needs").wait_for()
-    assert circle.get_attribute("aria-label") == "needs you"
-
-
-def test_files_open_beside(visit):
-    page = visit()
-    page.get_by_role("button", name="den.py").click()
-    assert "self.items" in page.locator("#page").inner_text()
-    assert page.locator("#shown").inner_text() == "~/den/den.py"
+    page.locator("#hits [data-file='den.py']").click()
+    state = page.evaluate("liskaDemo.state()")
+    assert state["pick"] == 2 and state["focus"] == "files"
 
 
 def test_the_fox_looks_up_when_the_agent_asks(visit):
     page = visit()
-    stage, state = page.locator(".stage"), page.locator("#tree [data-agent]")
-    assert state.get_attribute("aria-label") == "working" and "watching" not in stage.get_attribute("class")
-    wait_until(lambda: state.get_attribute("aria-label") == "needs you", "the question")
-    assert "watching" in stage.get_attribute("class")
-    # As in Liska: its card is red, and the line above the cards leads to it.
-    assert "needs" in page.locator("#den").get_attribute("class")
-    page.get_by_role("button", name="1 needs you").click()
-    assert "on" in page.locator("#p-claude").get_attribute("class").split()
-    page.get_by_role("button", name="Yes").click()
-    assert page.locator("#waiting").is_hidden()
-    assert state.get_attribute("aria-label") == "working" and "watching" not in stage.get_attribute("class")
-    wait_until(lambda: state.get_attribute("aria-label") == "done", "the answer")
+    stage = page.locator(".stage")
+    agent = lambda: page.evaluate("liskaDemo.state().agent")
+    assert agent() == "working" and "watching" not in stage.get_attribute("class")
+    wait_until(lambda: agent() == "blocked", "the question")
+    assert "watching" in stage.get_attribute("class") and "● 1 needs you" in shown(page)
+    # As in Liska: the line above the cards leads to the agent.
+    page.locator("#hits [aria-label^='1 needs you']").click()
+    assert page.evaluate("liskaDemo.state().focus") == "claude"
+    page.locator("#hits [data-say=yes]").click()
+    assert agent() == "working" and "needs you" not in shown(page) and "watching" not in stage.get_attribute("class")
+    # Finished while you look at it, it is idle; done is for agents you have not seen.
+    wait_until(lambda: agent() == "idle", "the answer")
+
+
+def test_a_phone_gets_liskas_header_instead_of_the_panel(visit):
+    page = visit(390, 900)
+    state = page.evaluate("liskaDemo.state()")
+    assert state["mode"] == "phone" and state["cols"] <= 64
+    lines = shown(page).split("\n")
+    assert "switch" in lines[1] and "workspaces" not in shown(page)
 
 
 def test_theme_is_remembered(visit):

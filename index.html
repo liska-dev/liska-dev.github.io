@@ -76,37 +76,14 @@
     </svg>
 
     <div class="window" id="demo">
-      <div class="tabs"><span class="tab on"><span id="tabname">files</span> <b class="dot working" role="img" aria-label="working" data-agent></b></span><span class="plus">+</span></div>
-      <div class="body">
-        <div class="side">
-          <p class="line"><b>workspaces</b><button id="waiting" type="button" hidden>● 1 needs you</button></p>
-          <section class="card on" id="den"><button class="cap" id="fold" type="button" aria-expanded="true" aria-controls="tree"><i>▾</i> den</button><p class="cap branch">main</p>
-            <ul class="tree" id="tree"><li><button type="button" data-go="bash">bash</button></li><li><button type="button" data-go="claude"><b class="dot working" role="img" aria-label="working" data-agent></b>claude</button></li><li><button type="button" data-go="files">files</button></li><li><button type="button" data-go="view">view</button></li></ul></section>
-          <section class="card"><p class="cap"><i>▸</i> burrow</p><p class="cap branch">dev</p><p class="agent"><b class="dot idle" role="img" aria-label="idle"></b>codex</p><p class="agent quiet">3 windows</p></section>
-          <section class="card"><p class="cap"><i>▸</i> attic</p><p class="cap branch">main</p><p class="agent quiet">1 window</p></section>
-          <p class="line last"><span>+ new</span><span>menu&nbsp; «</span></p>
-        </div>
-        <div class="panes" id="panes-demo">
-          <section class="pane" id="p-bash"><button class="name" type="button">bash</button><div class="in"><pre>$ git status --short
-<span class="red"> M</span> den.py
-<span class="red">??</span> ideas.md
-$ python3 test_den.py
-Ran 2 tests in 0.000s
-
-OK
-$ <span class="cur"> </span></pre></div></section>
-          <section class="pane" id="p-claude"><button class="name" type="button">claude</button><div class="in"><pre>&gt; make done() safe on an empty den
-</pre><p id="say" role="status">Thinking…</p><p id="answer" hidden><button type="button" data-say="yes">Yes</button> <button type="button" data-say="no">No</button></p></div></section>
-          <section class="pane" id="p-files"><button class="name" type="button">files</button><div class="in"><p class="path">~/den</p>
-            <ul class="list"><li><button type="button" data-file="readme" aria-pressed="true">README.md</button></li><li><button class="gold" type="button" data-file="den">den.py</button></li><li><button class="green" type="button" data-file="ideas">ideas.md</button></li><li><button type="button" data-file="notes">notes.md</button></li></ul></div></section>
-          <section class="pane" id="p-view"><button class="name" type="button">view</button><div class="in"><p class="path" id="shown">~/den/README.md</p><div id="page"></div></div></section>
-          <div class="drop" id="drop" hidden></div>
-        </div>
+      <div class="term" id="term" role="group" aria-label="A small Liska to try: its windows, cards and files are buttons">
+        <div class="screen" id="screen" aria-hidden="true"></div>
+        <div class="hits" id="hits"></div>
       </div>
     </div>
     <svg class="fox front" viewBox="60 60 620 372" aria-hidden="true"><path fill="#4e4138" d="M112 398H176V424A24 24 0 0 1 152 448H136A24 24 0 0 1 112 424ZM336 398H400V424A24 24 0 0 1 376 448H360A24 24 0 0 1 336 424Z"/><path stroke="#181818" stroke-width="4" stroke-linecap="round" d="M134 430V446M154 430V446M358 430V446M378 430V446"/></svg>
-    <p class="hint"><span id="told" role="status">Try it: click a window in the tree, drag a pane by its name, and answer the agent when the fox looks up.</span> <button id="reset" type="button">Start over</button></p>
-    <p class="small">This is a small imitation that runs in your browser. The pictures further down are the real program; the agent in them is a stand-in.</p>
+    <p class="hint"><span id="told" role="status">Try it: click a window in the tree, drag a window by its name, and answer the agent when the fox looks up.</span> <button id="reset" type="button">Start over</button></p>
+    <p class="small">It runs in your browser and draws what Liska draws, character by character, in its colours. The shell, the agent and the files in it are only pretend; the pictures further down are the real program.</p>
     <noscript><img src="assets/hero.png" width="2400" height="1192" alt="Liska with a shell, an agent, the file manager and a rendered README side by side"></noscript>
   </div>
 </section>
@@ -132,7 +109,7 @@ $ <span class="cur"> </span></pre></div></section>
         <li><b class="t teal"><i class="dot done"></i>done</b><span>Finished, and you have not looked yet.</span></li>
         <li><b class="t green"><i class="dot idle"></i>idle</b><span>Waiting for its next task.</span></li>
       </ul>
-      <p>The card you are in is a tree of its tabs and windows. Click a line to go there, from wherever you are. The other cards stay folded until you open them.</p>
+      <p>The card you are in is a tree of its windows, under the names of tabs you have named. Click a line to go there, from wherever you are. The other cards stay folded until you open them.</p>
     </div>
     <figure><img src="assets/tree.png" width="1794" height="936" loading="lazy" alt="Four workspaces in Liska's panel: the open one is a tree with two tabs, and the folded ones show an agent that is done, one that asks something and one that is idle"></figure>
   </div>
@@ -228,19 +205,6 @@ copy tools\target\release\liska-tools.exe target\release\
   <p class="small">This page sets no cookies and loads nothing from anywhere else. Set in <a href="https://github.com/arrowtype/recursive">Recursive</a>.</p>
 </footer>
 
-<template id="f-readme"><h4>Den</h4><p>A to-do list for foxes, <b>in one file</b>.</p><table><tr><th>Command</th><th>Does</th></tr><tr><td class="green">add</td><td>Remember something</td></tr><tr><td class="green">done</td><td>Forget it again</td></tr></table><ul><li>No cloud</li><li>No account</li></ul></template>
-<template id="f-den"><pre><span class="gold">class</span> Den:
-    <span class="gold">def</span> __init__(self):
-        self.items = []
-
-    <span class="gold">def</span> add(self, text):
-        self.items.append(text.strip())
-        <span class="gold">return</span> len(self.items)
-
-    <span class="gold">def</span> done(self, number):
-        <span class="gold">return</span> self.items.pop(number - 1)</pre></template>
-<template id="f-ideas"><h4>Ideas</h4><ul><li>A second door</li><li>Fewer hens, better hens</li></ul></template>
-<template id="f-notes"><h4>Notes</h4><p>Hens sleep at nine.</p></template>
 <script src="liska.js"></script>
 </body>
 </html>
