@@ -50,6 +50,7 @@
   const focus = (name) => {
     for (const p of area.querySelectorAll(".pane")) p.classList.toggle("on", p.id === `p-${name}`);
     for (const line of lines) line.setAttribute("aria-current", line.dataset.go === name);
+    $("tabname").textContent = name;
   };
   // The tree in the sidebar: a line leads to its window, the mark folds the card.
   for (const line of lines) line.onclick = () => focus(line.dataset.go);

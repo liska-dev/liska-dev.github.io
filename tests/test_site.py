@@ -149,11 +149,22 @@ def test_the_sidebar_has_the_frame_of_a_window(visit):
 def test_the_circles_are_the_same_in_the_text_and_in_the_panel(visit):
     page = visit()
     shape = lambda dot: dot.evaluate("e => { const s = getComputedStyle(e); return [s.width, s.height, s.backgroundImage, s.color, s.borderRadius] }")
-    page.locator("[data-agent].needs").wait_for()
+    page.locator("#tree [data-agent].needs").wait_for()
     for state, panel in (("needs", "#tree .dot"), ("idle", ".card .agent .dot")):
         assert shape(page.locator(f".states .dot.{state}")) == shape(page.locator(panel).first), state
     shapes = [str(shape(page.locator(f".states .dot.{s}"))) for s in ("needs", "working", "done", "idle")]
     assert len(set(shapes)) == 4
+
+
+def test_the_tab_is_called_after_the_window_in_use(visit):
+    page = visit()
+    tab = page.locator(".tab.on")
+    for name in ("bash", "claude", "view"):
+        page.locator(f"#tree [data-go={name}]").click()
+        assert tab.inner_text().split() == ["1", name, "+3"]
+    circle = tab.locator("[data-agent]")
+    page.locator("#tree [data-agent].needs").wait_for()
+    assert circle.get_attribute("aria-label") == "needs you"
 
 
 def test_files_open_beside(visit):
@@ -165,7 +176,7 @@ def test_files_open_beside(visit):
 
 def test_the_fox_looks_up_when_the_agent_asks(visit):
     page = visit()
-    stage, state = page.locator(".stage"), page.locator("[data-agent]")
+    stage, state = page.locator(".stage"), page.locator("#tree [data-agent]")
     assert state.get_attribute("aria-label") == "working" and "watching" not in stage.get_attribute("class")
     wait_until(lambda: state.get_attribute("aria-label") == "needs you", "the question")
     assert "watching" in stage.get_attribute("class")
