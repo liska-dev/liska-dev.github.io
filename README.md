@@ -33,8 +33,8 @@ python3 -m venv .venv && .venv/bin/pip install -r tests/requirements.txt
 
 - The colours are Liska's two themes: `Palette::liska` and `liska_light` in
   `src/app/state.rs`.
-- `logo.svg`, `hero.png`, `git.png` and `palette.png` are copies of Liska's
-  `assets/`. `e2e/readme_pictures.py` there takes the last three.
+- `logo.svg`, `hero.png`, `tree.png`, `git.png` and `palette.png` are copies of
+  Liska's `assets/`. `e2e/readme_pictures.py` there takes the last four.
 
 Licensed under the [Apache License 2.0](LICENSE); the font
 [Recursive](https://github.com/arrowtype/recursive) under the

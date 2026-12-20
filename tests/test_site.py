@@ -146,6 +146,16 @@ def test_the_sidebar_has_the_frame_of_a_window(visit):
     assert words[0]["x"] + words[0]["width"] <= words[1]["x"]
 
 
+def test_the_circles_are_the_same_in_the_text_and_in_the_panel(visit):
+    page = visit()
+    shape = lambda dot: dot.evaluate("e => { const s = getComputedStyle(e); return [s.width, s.height, s.backgroundImage, s.color, s.borderRadius] }")
+    page.locator("[data-agent].needs").wait_for()
+    for state, panel in (("needs", "#tree .dot"), ("idle", ".card .agent .dot")):
+        assert shape(page.locator(f".states .dot.{state}")) == shape(page.locator(panel).first), state
+    shapes = [str(shape(page.locator(f".states .dot.{s}"))) for s in ("needs", "working", "done", "idle")]
+    assert len(set(shapes)) == 4
+
+
 def test_files_open_beside(visit):
     page = visit()
     page.get_by_role("button", name="den.py").click()

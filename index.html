@@ -24,6 +24,7 @@
 <header class="bar">
   <a class="home" href="#top"><img src="assets/logo.svg" alt="" width="32" height="32">liska</a>
   <nav aria-label="On this page">
+    <a href="#agents">Agents</a>
     <a href="#panes">Panes</a>
     <a href="#keys">Keys</a>
     <a href="#get">Get it</a>
@@ -113,11 +114,28 @@ $ <span class="cur"> </span></pre></div></section>
 <section class="band sun">
   <h2>Light enough to leave open all day</h2>
   <dl class="figures">
-    <div><dt>to start, from nothing</dt><dd>0.11 s</dd><dd class="also">0.34 s on Windows</dd></div>
-    <div><dt>of memory, with ten panes open</dt><dd>33 MB</dd><dd class="also">52 MB on Windows</dd></div>
-    <div><dt>to come back to those ten panes</dt><dd>0.02 s</dd><dd class="also">0.12 s on Windows</dd></div>
+    <div><dt>to start, from nothing</dt><dd>0.06 s</dd><dd class="also">0.35 s on Windows</dd></div>
+    <div><dt>of memory, with ten panes open</dt><dd>50 MB</dd><dd class="also">51 MB on Windows</dd></div>
+    <div><dt>to come back to those ten panes</dt><dd>0.02 s</dd><dd class="also">0.11 s on Windows</dd></div>
   </dl>
-  <p>Large figures are Linux in WSL. Both were measured on one computer on 18 December 2026, and count Liska itself, not the programs in the panes.</p>
+  <p>Large figures are Linux in WSL. Both were measured on one computer on 20 December 2026, and count Liska itself, not the programs in the panes.</p>
+</section>
+
+<section class="band dusk" id="agents">
+  <div class="two wide">
+    <div>
+      <h2>See who needs you, and go there</h2>
+      <p>Every workspace is a card in the panel on the left. A window with an agent in it has a circle there:</p>
+      <ul class="states">
+        <li><b class="t red"><i class="dot needs"></i>needs you</b><span>Its card turns red.</span></li>
+        <li><b class="t yellow"><i class="dot working"></i>working</b><span>Nothing for you to do.</span></li>
+        <li><b class="t teal"><i class="dot done"></i>done</b><span>Finished, and you have not looked yet.</span></li>
+        <li><b class="t green"><i class="dot idle"></i>idle</b><span>Waiting for its next task.</span></li>
+      </ul>
+      <p>The card you are in is a tree of its tabs and windows. Click a line to go there, from wherever you are. The other cards stay folded until you open them.</p>
+    </div>
+    <figure><img src="assets/tree.png" width="1794" height="936" loading="lazy" alt="Four workspaces in Liska's panel: the open one is a tree with two tabs, and the folded ones show an agent that is done, one that asks something and one that is idle"></figure>
+  </div>
 </section>
 
 <section class="band" id="panes">
@@ -126,8 +144,10 @@ $ <span class="cur"> </span></pre></div></section>
     <div>
       <h3>Any shell you have</h3>
       <p>PowerShell, Command Prompt, Git Bash, WSL, bash, zsh. Liska finds them on the first start, and you pick one for each new pane.</p>
-      <h3>Your agents, with their state</h3>
-      <p>Liska recognises about twenty agent programs, among them Claude Code, Codex, Gemini CLI, Copilot, Cursor and opencode. Every workspace is a card in the sidebar, and the circle of an agent says whether it <b class="t red"><i class="dot needs"></i>needs you</b>, is <b class="t yellow"><i class="dot working"></i>working</b>, <b class="t teal"><i class="dot done"></i>done</b> or <b class="t green"><i class="dot idle"></i>idle</b>. When one needs you, its card turns red. The card you are in is a tree of its tabs and windows, so any of them is one click away.</p>
+      <h3>Your coding agents</h3>
+      <p>Liska recognises about twenty agent programs, among them Claude Code, Codex, Gemini CLI, Copilot, Cursor and opencode.</p>
+      <h3>Panes you can pick up</h3>
+      <p>Every pane has a frame with its name. Drag it by that name: to an edge to dock it there, to the centre to swap, or to another tab.</p>
     </div>
     <div>
       <h3>Tools that come with it</h3>
@@ -156,6 +176,7 @@ $ <span class="cur"> </span></pre></div></section>
       <ul class="keys">
         <li><kbd>v</kbd> <kbd>-</kbd><span>Split right, split down</span></li>
         <li><kbd>shift</kbd> <kbd>v</kbd><span>New pane with a shell of your choice</span></li>
+        <li><kbd>w</kbd><span>Walk through all tabs and windows</span></li>
         <li><kbd>f</kbd><span>File manager in this folder</span></li>
         <li><kbd>z</kbd><span>Zoom the pane</span></li>
         <li><kbd>s</kbd><span>Settings and 20 themes</span></li>

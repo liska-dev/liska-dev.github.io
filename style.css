@@ -99,6 +99,7 @@ button.cap { border: 0; cursor: pointer; } button.cap::before { content: ""; pos
 .dot { flex: none; box-sizing: border-box; width: 11px; height: 11px; border: 1.5px solid; border-radius: 50%; background: currentColor; }
 .dot.working { background: linear-gradient(90deg, currentColor 50%, transparent 50%); } .dot.done { background: radial-gradient(circle, currentColor 2px, transparent 2.6px); } .dot.idle { background: none; }
 .t .dot { display: inline-block; margin-right: 6px; }
+.states { list-style: none; margin: 20px 0; padding: 0; } .states li { display: flex; gap: 12px; padding: 4px 0; } .states b { flex: none; width: 7em; white-space: nowrap; } .states span { color: var(--soft); }
 .working, .yellow, .gold { color: var(--yellow); } .needs, .red { color: var(--red); } .done, .teal { color: var(--teal); } .idle, .green { color: var(--green); }
 
 .panes { position: relative; height: 470px; }
@@ -153,7 +154,7 @@ kbd { display: inline-block; min-width: 30px; text-align: center; padding: 1px 9
   .two, .wide { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  body { font-size: 16px; } .home { font-size: 0; gap: 0; } .bar { gap: 4px; } .bar nav { gap: 0; } .bar nav a { padding: 9px; font-size: 14px; } #theme { padding: 9px 12px; font-size: 14px; }
+  body { font-size: 16px; } .home { font-size: 0; gap: 0; } .bar { gap: 4px; } .bar nav { gap: 0; } .bar nav a[href="#agents"] { display: none; } .bar nav a { padding: 9px; font-size: 14px; } #theme { padding: 9px 12px; font-size: 14px; }
   .tab:not(.on), .plus { display: none; } /* a paw rests there */
   .figures { grid-template-columns: 1fr; } .foot { grid-template-columns: 1fr; } .code pre { font-size: 13px; } td, th { padding-right: 10px; } td code { font-size: 14px; }
 }
