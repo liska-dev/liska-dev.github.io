@@ -27,6 +27,7 @@
     <a href="#agents">Agents</a>
     <a href="#panes">Panes</a>
     <a href="#keys">Keys</a>
+    <a href="docs/">Tutorial</a>
     <a href="#get">Get it</a>
     <a href="https://github.com/liska-dev/liska">GitHub</a>
   </nav>
@@ -38,7 +39,7 @@
   <div class="intro">
     <h1>Liska keeps your shells, agents and files in one terminal.</h1>
     <p>A light terminal multiplexer for Windows and Linux. Close the window and everything keeps running. <i lang="cs">Liška</i> is Czech for fox.</p>
-    <p class="act"><a class="pill go" href="#get">Install Liska</a> <a class="pill" href="https://github.com/liska-dev/liska">See the code</a></p>
+    <p class="act"><a class="pill go" href="#get">Install Liska</a> <a class="pill" href="docs/">Read the tutorial</a> <a class="pill" href="https://github.com/liska-dev/liska">See the code</a></p>
     <p class="small">Free and open source. Early development: expect rough edges. <a href="https://github.com/liska-dev/liska/releases/latest">What is new</a></p>
   </div>
 
@@ -159,7 +160,7 @@
         <li><kbd>s</kbd><span>Settings and 20 themes</span></li>
         <li><kbd>q</kbd><span>Leave; everything keeps running</span></li>
       </ul>
-      <p class="small">All of these come after <kbd>ctrl</kbd> <kbd>b</kbd>.</p>
+      <p class="small">All of these come after <kbd>ctrl</kbd> <kbd>b</kbd>. The tutorial has <a href="docs/#keys">all keys</a>.</p>
     </div>
     <figure><img src="assets/palette.png" width="1794" height="936" loading="lazy" alt="Liska's command palette with 53 actions and their shortcuts"></figure>
   </div>
@@ -188,6 +189,7 @@
         <p class="small">Or download it for <a href="https://github.com/liska-dev/liska/releases/latest/download/liska-linux-x64.tar.gz">x64</a> or <a href="https://github.com/liska-dev/liska/releases/latest/download/liska-linux-arm64.tar.gz">ARM64</a>: it runs on any distribution. Packages for Debian and Ubuntu (<code>.deb</code>) and for Fedora and openSUSE (<code>.rpm</code>) are on the <a href="https://github.com/liska-dev/liska/releases/latest">release page</a>.</p>
       </div>
       <p class="small">The commands need no administrator rights, check the download against its checksum, and put Liska on your PATH. Run the same command again to update; if Liska is running, the new version starts after <code>liska server stop</code>. How to remove it is in the <a href="https://github.com/liska-dev/liska#install">README</a>.</p>
+      <p>New to it? The <a href="docs/">tutorial</a> starts with your first five minutes.</p>
       <details class="source">
         <summary>Build it from source</summary>
         <p>You need <a href="https://rustup.rs">Rust</a> and <a href="https://ziglang.org/download/">Zig 0.16.0</a>; on Windows, also the Visual Studio Build Tools.</p>
@@ -219,6 +221,7 @@ cp tools/target/release/liska-tools target/release/
   <p class="small">This page sets no cookies and loads nothing from anywhere else. Set in <a href="https://github.com/arrowtype/recursive">Recursive</a>.</p>
 </footer>
 
+<script src="page.js"></script>
 <script src="liska.js"></script>
 </body>
 </html>

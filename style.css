@@ -58,7 +58,7 @@ button { font: inherit; font-variation-settings: inherit; color: inherit; cursor
 .intro { max-width: min(620px, 56%); min-height: 330px; }
 .intro p { font-size: 19px; max-width: 46ch; color: var(--soft); }
 .intro .small { font-size: 14px; color: var(--muted); margin: 0; }
-.act { display: flex; flex-wrap: wrap; gap: 10px; }
+.intro .act { display: flex; flex-wrap: wrap; gap: 10px; max-width: none; }
 .pill { display: inline-block; padding: 12px 22px; border-radius: 99px; background: var(--raised); color: var(--ink); font-size: 17px; font-weight: 600; text-decoration: none; }
 .pill:hover { background: var(--pick); }
 .go { background: var(--accent); color: var(--on-accent); }
@@ -167,7 +167,8 @@ kbd { display: inline-block; min-width: 30px; text-align: center; padding: 1px 9
   .two, .wide { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  body { font-size: 16px; } .home { font-size: 0; gap: 0; } .bar { gap: 4px; } .bar nav { gap: 0; } .bar nav a[href="#agents"] { display: none; } .bar nav a { padding: 9px; font-size: 14px; } #theme { padding: 9px 12px; font-size: 14px; }
+  body { font-size: 16px; } .home { font-size: 0; gap: 0; } .bar { gap: 4px; } .bar nav { gap: 0; } .bar nav a:is([href="#agents"], [href="#panes"], [href="#keys"]) { display: none; } .bar nav a { padding: 9px; font-size: 14px; } #theme { padding: 9px 12px; font-size: 14px; }
+  .pick button { padding-inline: 14px; } .act .pill { padding-inline: 18px; }
   .figures { grid-template-columns: 1fr; } .foot { grid-template-columns: 1fr; } .code pre { font-size: 13px; } td, th { padding-right: 10px; } td code { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
