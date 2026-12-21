@@ -38,8 +38,8 @@
   <div class="intro">
     <h1>Liska keeps your shells, agents and files in one terminal.</h1>
     <p>A light terminal multiplexer for Windows and Linux. Close the window and everything keeps running. <i lang="cs">Liška</i> is Czech for fox.</p>
-    <p class="act"><a class="pill go" href="#get">Build it from source</a> <a class="pill" href="https://github.com/liska-dev/liska">See the code</a></p>
-    <p class="small">Early development: there are no ready-made downloads yet.</p>
+    <p class="act"><a class="pill go" href="#get">Install Liska</a> <a class="pill" href="https://github.com/liska-dev/liska">See the code</a></p>
+    <p class="small">Version 0.1.0, free and open source. Early development: expect rough edges.</p>
   </div>
 
   <div class="stage">
@@ -169,28 +169,42 @@
   <h2>Get Liska</h2>
   <div class="two">
     <div>
-      <p>Build it from source. You need <a href="https://rustup.rs">Rust</a> and <a href="https://ziglang.org/download/">Zig 0.16.0</a>; on Windows, also the Visual Studio Build Tools.</p>
-      <div class="pick" role="group" aria-label="Your system"><button type="button" data-os="linux" aria-pressed="true">Linux</button><button type="button" data-os="windows" aria-pressed="false">Windows</button></div>
-      <div class="code"><button id="copy" type="button">Copy</button>
-<pre id="linux"><code>git clone https://github.com/liska-dev/liska.git
+      <div class="pick" role="group" aria-label="Your system"><button type="button" data-os="windows" aria-pressed="true">Windows</button><button type="button" data-os="macos" aria-pressed="false">macOS</button><button type="button" data-os="linux" aria-pressed="false">Linux</button></div>
+      <div class="os" id="windows">
+        <p>Paste this into PowerShell:</p>
+        <div class="code"><button class="copy" type="button">Copy</button><pre><code>irm https://liska-dev.github.io/install.ps1 | iex</code></pre></div>
+        <p class="small">Or download <a href="https://github.com/liska-dev/liska/releases/latest/download/liska-windows-x64.zip">liska-windows-x64.zip</a>, unpack it anywhere and run <code>liska.exe</code>. The files are not signed yet, so Windows SmartScreen asks before a downloaded program first starts; the command above does not get that question.</p>
+      </div>
+      <div class="os" id="macos" hidden>
+        <p>Paste this into Terminal:</p>
+        <div class="code"><button class="copy" type="button">Copy</button><pre><code>curl -fsSL https://liska-dev.github.io/install.sh | sh</code></pre></div>
+        <p>Or with <a href="https://brew.sh">Homebrew</a>:</p>
+        <div class="code"><button class="copy" type="button">Copy</button><pre><code>brew install liska-dev/tap/liska</code></pre></div>
+        <p class="small">Untested so far: nobody has run Liska on a Mac yet. Downloads: <a href="https://github.com/liska-dev/liska/releases/latest/download/liska-macos-arm64.tar.gz">Apple Silicon</a>, <a href="https://github.com/liska-dev/liska/releases/latest/download/liska-macos-x64.tar.gz">Intel</a>. macOS blocks a program downloaded with a browser until you allow it in System Settings, Privacy &amp; Security; the commands above do not have that problem.</p>
+      </div>
+      <div class="os" id="linux" hidden>
+        <p>Paste this into a terminal:</p>
+        <div class="code"><button class="copy" type="button">Copy</button><pre><code>curl -fsSL https://liska-dev.github.io/install.sh | sh</code></pre></div>
+        <p class="small">Or download it for <a href="https://github.com/liska-dev/liska/releases/latest/download/liska-linux-x64.tar.gz">x64</a> or <a href="https://github.com/liska-dev/liska/releases/latest/download/liska-linux-arm64.tar.gz">ARM64</a>: it runs on any distribution. Packages for Debian and Ubuntu (<code>.deb</code>) and for Fedora and openSUSE (<code>.rpm</code>) are on the <a href="https://github.com/liska-dev/liska/releases/latest">release page</a>.</p>
+      </div>
+      <p class="small">The commands need no administrator rights, check the download against its checksum, and put Liska on your PATH. Run the same command again to update. How to remove it is in the <a href="https://github.com/liska-dev/liska#install">README</a>.</p>
+      <details class="source">
+        <summary>Build it from source</summary>
+        <p>You need <a href="https://rustup.rs">Rust</a> and <a href="https://ziglang.org/download/">Zig 0.16.0</a>; on Windows, also the Visual Studio Build Tools.</p>
+        <div class="code"><button class="copy" type="button">Copy</button><pre><code>git clone https://github.com/liska-dev/liska.git
 cd liska
 cargo build --release
 (cd tools &amp;&amp; cargo build --release)
 cp tools/target/release/liska-tools target/release/
-./target/release/liska</code></pre>
-<pre id="windows" hidden><code>git clone https://github.com/liska-dev/liska.git
-cd liska
-cargo build --release
-cd tools; cargo build --release; cd ..
-copy tools\target\release\liska-tools.exe target\release\
-.\target\release\liska.exe</code></pre></div>
+./target/release/liska</code></pre></div>
+      </details>
     </div>
     <div>
       <h3>Before you try it</h3>
       <ul class="plain">
         <li>Liska is young and has not had much daily use.</li>
         <li>Agent states are tested with a stand-in, on Linux. Real agents, and agents on Windows, still need testing.</li>
-        <li>It has never been built on macOS.</li>
+        <li>macOS builds exist, but nobody has tried them on a Mac yet.</li>
         <li>Not in it for now: floating panes, plugins, remote machines, and push or pull from the git pane.</li>
       </ul>
       <p>Found a problem? <a href="https://github.com/liska-dev/liska/issues">Tell us on GitHub</a>.</p>

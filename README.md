@@ -13,6 +13,7 @@ publishes `main` as it is, so a push is a release.
 | `index.html` | The page |
 | `style.css` | Colours, layout and both themes |
 | `liska.js` | The playable Liska, the theme button and the install box |
+| `install.sh`, `install.ps1` | The one-line installers the page shows; they download Liska's latest release |
 | `assets/`, `fonts/` | Pictures, and one font with its licence |
 
 ## Look at it

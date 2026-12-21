@@ -248,10 +248,34 @@ def test_theme_is_remembered(visit):
     assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(246, 246, 245)"
 
 
-def test_install_box(visit):
+@pytest.mark.parametrize("agent,system", [("Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "windows"),
+                                          ("Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5)", "macos"),
+                                          ("Mozilla/5.0 (X11; Linux x86_64)", "linux")])
+def test_the_install_box_shows_your_systems_command_first(visit, agent, system):
+    page = visit(user_agent=agent)
+    for other in ("windows", "macos", "linux"):
+        assert page.locator(f"#{other}").is_visible() == (other == system)
+    assert page.locator(f"[data-os={system}]").get_attribute("aria-pressed") == "true"
+
+
+def test_every_system_has_its_command_and_downloads(visit):
     page = visit(permissions=["clipboard-read", "clipboard-write"])
-    page.get_by_role("button", name="Windows", exact=True).click()
-    page.get_by_role("button", name="Copy").click()
-    copied = page.evaluate("navigator.clipboard.readText()")
-    assert copied.startswith("git clone") and "liska.exe" in copied
-    assert page.locator("#linux").is_hidden()
+    latest = "https://github.com/liska-dev/liska/releases/latest/download/"
+    for system, command, files in (
+        ("windows", "irm https://liska-dev.github.io/install.ps1 | iex", ["liska-windows-x64.zip"]),
+        ("macos", "curl -fsSL https://liska-dev.github.io/install.sh | sh", ["liska-macos-arm64.tar.gz", "liska-macos-x64.tar.gz"]),
+        ("linux", "curl -fsSL https://liska-dev.github.io/install.sh | sh", ["liska-linux-x64.tar.gz", "liska-linux-arm64.tar.gz"]),
+    ):
+        page.locator(f"[data-os={system}]").click()
+        box = page.locator(f"#{system}")
+        box.get_by_role("button", name="Copy").first.click()
+        assert page.evaluate("navigator.clipboard.readText()") == command
+        links = box.locator("a").evaluate_all("as => as.map(a => a.href)")
+        assert [latest + name for name in files] == [link for link in links if link.startswith(latest)]
+    assert "brew install liska-dev/tap/liska" in page.locator("#macos").inner_text()
+
+
+def test_the_install_scripts_are_served_with_the_page(visit):
+    page = visit()
+    for script, first in (("install.sh", "#!/bin/sh"), ("install.ps1", "# Installs Liska on Windows")):
+        assert page.request.get(page.url + script).text().startswith(first)
