@@ -19,6 +19,9 @@ param(
     # For tests: leave the user's PATH alone.
     [switch]$KeepPath = [bool]$env:LISKA_KEEP_PATH
 )
+# `irm ... | iex` runs this in the terminal itself. In a scope of its own, so that no
+# setting or function of the script stays there.
+& {
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"  # Windows PowerShell downloads slowly while it draws progress
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
@@ -54,6 +57,15 @@ public static extern IntPtr SendMessageTimeout(IntPtr window, uint message, UInt
     }
     $result = [UIntPtr]::Zero
     [void][Liska.Settings]::SendMessageTimeout([IntPtr]0xffff, 0x1A, [UIntPtr]::Zero, "Environment", 2, 5000, [ref]$result)
+}
+
+# A program that runs cannot be deleted, but it can be moved, into a folder of its own.
+function Remove-OrSetAside([string]$path, [string]$folder) {
+    try { Remove-Item $path -Force -ErrorAction Stop } catch {
+        New-Item $folder -ItemType Directory -Force | Out-Null
+        $name = "{0}.old-{1}" -f ((Split-Path $path -Leaf) -replace "\.old-.*$", ""), [Guid]::NewGuid().ToString("N")
+        [IO.File]::Move($path, (Join-Path $folder $name))
+    }
 }
 
 # A running Liska keeps its sessions; stop it before its files go away.
@@ -102,21 +114,22 @@ try {
     $unpacked = Join-Path $work "unpacked"
     Expand-Archive (Join-Path $work $Asset) -DestinationPath $unpacked
     New-Item $InstallDir -ItemType Directory -Force | Out-Null
-    # Leftovers of an update while Liska was running, now that it may have stopped.
-    Get-ChildItem $InstallDir -Recurse -Filter "*.old-*" -ErrorAction SilentlyContinue | ForEach-Object {
+    # What an update found running and set aside, now that it may have stopped.
+    $aside = Join-Path $InstallDir "old"
+    Get-ChildItem $aside -File -ErrorAction SilentlyContinue | ForEach-Object {
         try { Remove-Item $_.FullName -Force } catch {}
     }
+    # An earlier version of this script left such files where they were. Liska accepts
+    # no other file next to its ConPTY, and could open no window any more.
+    Get-ChildItem $InstallDir -Recurse -File -Filter "*.old-*" -ErrorAction SilentlyContinue |
+        Where-Object { $_.DirectoryName -ne $aside } | ForEach-Object { Remove-OrSetAside $_.FullName $aside }
     foreach ($file in Get-ChildItem $unpacked -Recurse -File) {
         $target = Join-Path $InstallDir $file.FullName.Substring($unpacked.Length + 1)
         New-Item (Split-Path $target) -ItemType Directory -Force | Out-Null
-        if (Test-Path $target) {
-            # A running program cannot be replaced, but it can be renamed.
-            try { Remove-Item $target -Force } catch {
-                Rename-Item $target ("{0}.old-{1}" -f (Split-Path $target -Leaf), [DateTime]::Now.Ticks)
-            }
-        }
+        if (Test-Path $target) { Remove-OrSetAside $target $aside }
         Copy-Item $file.FullName $target
     }
+    if ((Test-Path $aside) -and -not (Get-ChildItem $aside)) { Remove-Item $aside -Force }
 } finally {
     Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue
 }
@@ -131,3 +144,4 @@ try { $installed = (& (Join-Path $InstallDir "liska.exe") --version | Out-String
 Write-Host "Installed $installed in $InstallDir."
 Write-Host "Start it with: liska    (in a new terminal, if this one does not find it)"
 Write-Host "If Liska was running, the new version starts after: liska server stop"
+}

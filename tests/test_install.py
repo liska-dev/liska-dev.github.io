@@ -57,7 +57,7 @@ def publish(folder: Path, version: str, broken: bool = False) -> None:
     """A release's files, as GitHub serves them, with SHA256SUMS."""
     folder.mkdir(parents=True, exist_ok=True)
     files = {"liska-windows-x64.zip": zip_file({"liska.exe": f"liska {version}".encode(), "liska-tools.exe": b"tools",
-                                                "conpty/conpty.dll": b"dll", "LICENSE": b"licence"})}
+                                                "conpty/conpty.dll": b"dll", "conpty/x64/OpenConsole.exe": b"console", "LICENSE": b"licence"})}
     for system in ("linux", "macos"):
         for cpu in ("x64", "arm64"):
             files[f"liska-{system}-{cpu}.tar.gz"] = tar_gz({"liska": pretend_liska(version), "liska-tools": pretend_liska(version),
@@ -207,23 +207,42 @@ def test_the_powershell_command_installs_into_the_users_programs(release, winroo
 
 
 @windows
-def test_a_running_liska_is_renamed_and_cleaned_up_later(release, winroot):
-    """Windows cannot replace a running program, but it can rename it."""
+def test_the_command_leaves_the_terminal_it_runs_in_as_it_was(release, winroot):
+    """`iex` runs the script in the terminal itself, where its settings and functions would stay."""
+    show = "\"$ErrorActionPreference $ProgressPreference $(@(Get-ChildItem function: | ? Name -in Stop-Liska, Set-UserPath, Fail).Count)\""
+    done = ps(release, winroot, f"{show}; irm {release}/install.ps1 | iex; {show}")
+    assert done.returncode == 0, done.stdout + done.stderr
+    lines = [line for line in done.stdout.splitlines() if line.startswith("Continue") or line.startswith("Stop ")]
+    assert lines == ["Continue Continue 0"] * 2, done.stdout
+
+
+@windows
+def test_a_running_liska_is_set_aside_and_cleaned_up_later(release, winroot):
+    """Windows deletes no program that runs. What is moved away must not stay next to Liska's
+    ConPTY: Liska accepts no other file there and could open no window any more."""
     folder = winroot / "bin"
-    running = folder / "liska.exe"
+    console = folder / "conpty" / "x64" / "OpenConsole.exe"
+    console.parent.mkdir(parents=True)
     ping = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32" / "PING.EXE" if WINDOWS else Path("/mnt/c/Windows/System32/PING.EXE")
-    shutil.copy(ping, running)
-    process = subprocess.Popen([str(running), "-n", "4", "127.0.0.1"], stdout=subprocess.DEVNULL)
+    # The last one was left there by an earlier version of the script, and still runs.
+    running = [folder / "liska.exe", console, console.with_name("OpenConsole.exe.old-1")]
+    for program in running:
+        shutil.copy(ping, program)
+    processes = [subprocess.Popen([str(program), "-n", "5", "127.0.0.1"], stdout=subprocess.DEVNULL) for program in running]
+    conpty = lambda: sorted(path.relative_to(folder / "conpty").as_posix() for path in (folder / "conpty").rglob("*") if path.is_file())
     try:
         time.sleep(.5)
         done = ps(release, winroot, f"irm {release}/install.ps1 | iex")
         assert done.returncode == 0, done.stdout + done.stderr
-        assert running.read_bytes() == b"liska 9.9.9"
-        assert list(folder.glob("liska.exe.old-*")), "the running one was set aside"
+        assert running[0].read_bytes() == b"liska 9.9.9" and console.read_bytes() == b"console"
+        assert conpty() == ["conpty.dll", "x64/OpenConsole.exe"]
+        assert len(list((folder / "old").iterdir())) == 3, "the running ones were set aside"
     finally:
-        process.wait(timeout=30)
+        for process in processes:
+            process.wait(timeout=30)
     assert ps(release, winroot, f"irm {release}/install.ps1 | iex").returncode == 0
-    assert not list(folder.glob("liska.exe.old-*")), "and removed once it had stopped"
+    assert not (folder / "old").exists(), "and removed once they had stopped"
+    assert conpty() == ["conpty.dll", "x64/OpenConsole.exe"]
 
 
 @windows
