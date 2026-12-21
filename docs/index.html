@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liska tutorial: from the first start to your own keys</title>
+<meta name="description" content="Learn Liska step by step, with pictures: panes, tabs, workspaces, the file manager, git, coding agents, sessions, themes, keys and settings.">
+<link rel="canonical" href="https://liska-dev.github.io/docs/">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Liska tutorial">
+<meta property="og:description" content="Everything Liska can do, step by step, with pictures.">
+<meta property="og:url" content="https://liska-dev.github.io/docs/">
+<meta property="og:image" content="https://liska-dev.github.io/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#181818">
+<link rel="preload" href="../fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="docs.css">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("liska-theme") || "dark" } catch {}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar">
+  <a class="home" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">liska</a>
+  <nav aria-label="Site">
+    <a href="./" aria-current="page">Tutorial</a>
+    <a href="#keys">Keys</a>
+    <a href="#all-settings">Settings</a>
+    <a href="https://github.com/liska-dev/liska">GitHub</a>
+  </nav>
+  <button id="theme" type="button" aria-pressed="false">Snow theme</button>
+</header>
+
+<div class="book">
+<details class="toc" id="toc" open>
+<summary>Contents</summary>
+<nav aria-label="Contents">
+<ul>
+<li><a href="#start">Start here</a>
+<ul>
+<li><a href="#install">Install</a></li>
+<li><a href="#first-start">The first start</a></li>
+<li><a href="#screen">What you see</a></li>
+<li><a href="#prefix">The one key to know</a></li>
+<li><a href="#five-minutes">Your first five minutes</a></li>
+</ul></li>
+<li><a href="#panes">Panes</a>
+<ul>
+<li><a href="#split">Split</a></li>
+<li><a href="#focus">Go to another pane</a></li>
+<li><a href="#zoom">Zoom, name and close</a></li>
+<li><a href="#resize">Change the size</a></li>
+<li><a href="#move">Move a pane</a></li>
+<li><a href="#pane-menu">The menu of a pane</a></li>
+</ul></li>
+<li><a href="#tabs">Tabs and workspaces</a>
+<ul>
+<li><a href="#tab-row">Tabs</a></li>
+<li><a href="#workspaces">Workspaces</a></li>
+<li><a href="#strip">Make room</a></li>
+<li><a href="#navigate">Walk with the arrows</a></li>
+<li><a href="#navigator">Find a window</a></li>
+<li><a href="#worktrees">One folder for each branch</a></li>
+</ul></li>
+<li><a href="#text">Shells and text</a>
+<ul>
+<li><a href="#shells">Choose a shell</a></li>
+<li><a href="#copy">Look back and copy</a></li>
+<li><a href="#links">Open a web address</a></li>
+<li><a href="#palette">The command palette</a></li>
+<li><a href="#key-help">The list of keys</a></li>
+</ul></li>
+<li><a href="#tools">Files, git and text</a>
+<ul>
+<li><a href="#files">Files</a></li>
+<li><a href="#opening">Where a file opens</a></li>
+<li><a href="#git">Git</a></li>
+<li><a href="#edit">Edit</a></li>
+<li><a href="#view">View</a></li>
+<li><a href="#new-pane">In a pane of its own</a></li>
+<li><a href="#wsl">Files in WSL</a></li>
+</ul></li>
+<li><a href="#agents">Agents</a>
+<ul>
+<li><a href="#states">See who needs you</a></li>
+<li><a href="#notifications">Messages and sounds</a></li>
+<li><a href="#integrations">Connect your agents</a></li>
+<li><a href="#resume">Continue after a restart</a></li>
+</ul></li>
+<li><a href="#sessions">Leave and come back</a>
+<ul>
+<li><a href="#detach">Leave</a></li>
+<li><a href="#stop">Stop</a></li>
+<li><a href="#forget">Start fresh</a></li>
+<li><a href="#named-sessions">More than one Liska</a></li>
+</ul></li>
+<li><a href="#settings">Make it yours</a>
+<ul>
+<li><a href="#themes">Themes</a></li>
+<li><a href="#config-file">The settings file</a></li>
+<li><a href="#own-keys">Your own keys</a></li>
+<li><a href="#own-commands">Your own commands</a></li>
+<li><a href="#tab-bar">Something at the end of the tab row</a></li>
+<li><a href="#frames">Fewer lines, more room</a></li>
+<li><a href="#phone">On a phone or in a small window</a></li>
+</ul></li>
+<li><a href="#scripts">Commands for scripts</a>
+<ul>
+<li><a href="#ids">How it works</a></li>
+<li><a href="#run-and-wait">Run something and wait for it</a></li>
+<li><a href="#agent-commands">Let agents work for you</a></li>
+<li><a href="#worktree-commands">Worktrees</a></li>
+<li><a href="#completion">Finish commands with tab</a></li>
+</ul></li>
+<li><a href="#reference">Look it up</a>
+<ul>
+<li><a href="#keys">All keys</a></li>
+<li><a href="#mouse">The mouse</a></li>
+<li><a href="#all-settings">All settings</a></li>
+<li><a href="#commands">All commands</a></li>
+<li><a href="#files-and-variables">Files and variables</a></li>
+<li><a href="#update">Install by hand, update, remove</a></li>
+<li><a href="#help">When something is wrong</a></li>
+</ul></li>
+</ul>
+</nav>
+</details>
+
+<main id="main">
+<h1>The Liska tutorial</h1>
+<p class="lead">Everything Liska can do, step by step. Read the <a href="#start">first chapter</a>, and you can work with it. The rest is here for when you need it.</p>
+<p class="small">For Liska 0.1.1. The pictures are the real program; only the agents in them are stand-ins.</p>
+
+<section aria-labelledby="start">
+<h2 id="start">Start here</h2>
+<p>Liska keeps many terminals in one window. Each one can run a shell, a coding agent, or one of Liska's own tools: a file manager, git, an editor and a reader. Close the window and everything keeps running.</p>
+
+<h3 id="install">Install</h3>
+<div class="pick" role="group" aria-label="Your system"><button type="button" data-os="windows" aria-pressed="true">Windows</button><button type="button" data-os="macos" aria-pressed="false">macOS</button><button type="button" data-os="linux" aria-pressed="false">Linux</button></div>
+<div class="os" id="windows">
+  <p>Paste this into PowerShell:</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre><code>irm https://liska-dev.github.io/install.ps1 | iex</code></pre></div>
+  <p class="small">Or download <a href="https://github.com/liska-dev/liska/releases/latest/download/liska-windows-x64.zip">liska-windows-x64.zip</a>, unpack it anywhere and run <code>liska.exe</code>. The files are not signed yet, so Windows SmartScreen asks before a downloaded program first starts; the command above does not get that question.</p>
+</div>
+<div class="os" id="macos" hidden>
+  <p>Paste this into Terminal:</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre><code>curl -fsSL https://liska-dev.github.io/install.sh | sh</code></pre></div>
+  <p>Or with <a href="https://brew.sh">Homebrew</a>:</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre><code>brew install liska-dev/tap/liska</code></pre></div>
+  <p class="small">Untested so far: nobody has run Liska on a Mac yet. Downloads: <a href="https://github.com/liska-dev/liska/releases/latest/download/liska-macos-arm64.tar.gz">Apple Silicon</a>, <a href="https://github.com/liska-dev/liska/releases/latest/download/liska-macos-x64.tar.gz">Intel</a>. macOS blocks a program downloaded with a browser until you allow it in System Settings, Privacy &amp; Security; the commands above do not have that problem.</p>
+</div>
+<div class="os" id="linux" hidden>
+  <p>Paste this into a terminal:</p>
+  <div class="code"><button class="copy" type="button">Copy</button><pre><code>curl -fsSL https://liska-dev.github.io/install.sh | sh</code></pre></div>
+  <p class="small">Or download it for <a href="https://github.com/liska-dev/liska/releases/latest/download/liska-linux-x64.tar.gz">x64</a> or <a href="https://github.com/liska-dev/liska/releases/latest/download/liska-linux-arm64.tar.gz">ARM64</a>: it runs on any distribution. Packages for Debian and Ubuntu (<code>.deb</code>) and for Fedora and openSUSE (<code>.rpm</code>) are on the <a href="https://github.com/liska-dev/liska/releases/latest">release page</a>.</p>
+</div>
+<p>The commands need no administrator rights. They check the download, then put <code>liska</code> and <code>liska-tools</code> in your user folder and on your PATH. Other ways to get it, and how to update or remove it, are <a href="#update">at the end</a>.</p>
+
+<h3 id="first-start">The first start</h3>
+<p>Open a terminal, go to the folder you work in, and type:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska</code></pre></div>
+<figure>
+<a href="pictures/welcome.png"><img src="pictures/welcome.png" width="1928" height="1000" loading="lazy" alt="The welcome window in the middle of Liska&#x27;s first screen, with a continue button"></a>
+<figcaption>The first start. Behind the welcome, a shell is already waiting.</figcaption>
+</figure>
+<p>Press <kbd>enter</kbd>. The next window lists the coding agents Liska found and offers to connect them. That is optional: press <kbd>esc</kbd> to skip it, and read <a href="#integrations">Connect your agents</a> when you want it.</p>
+<p>Liska also looks for the shells on your computer and remembers them. You are now in your usual shell, inside Liska.</p>
+
+<h3 id="screen">What you see</h3>
+<figure>
+<a href="pictures/the-screen.png"><img src="pictures/the-screen.png" width="2266" height="1128" loading="lazy" alt="Liska with three workspaces in the panel, a shell and the file manager. Eight numbers mark its parts"></a>
+<figcaption>The parts of the screen, by number.</figcaption>
+</figure>
+<ol>
+<li><strong>The panel</strong> lists your workspaces, one card for each. When an agent waits for an answer, the top line says how many; click it to go to the next one.</li>
+<li><strong>The card you are in</strong> has a bright frame. Under its name is a tree of its tabs and windows. Click a line to go there.</li>
+<li><strong>The other cards</strong> are folded. A red card has an agent that needs you.</li>
+<li><strong>The bottom line</strong> makes a new workspace, opens the menu, and folds the panel away with <code>«</code>.</li>
+<li><strong>Tabs.</strong> The orange one is open. <code>+</code> makes another.</li>
+<li><strong>A pane</strong> is one terminal with a frame. Its name stands in the frame.</li>
+<li><strong>A tool in a pane</strong>, here the file manager. Its title bar is filled when it has the keyboard.</li>
+<li><strong>Hints.</strong> The bottom row of a tool names its main keys; <kbd>?</kbd> lists them all.</li>
+</ol>
+<p class="note"><strong>Pane or window?</strong> They are the same thing. The menus say pane; the panel counts windows.</p>
+
+<h3 id="prefix">The one key to know</h3>
+<p>Almost every shortcut starts with <kbd>ctrl+b</kbd>. Press both keys together, <strong>let go</strong>, then press the next key. In this tutorial, <span class="press"><kbd>ctrl+b</kbd> <kbd>v</kbd></span> means: ctrl and b, let go, then v.</p>
+<p>It works this way so that your programs keep all their own keys. If a program needs ctrl+b itself, press it twice.</p>
+<p>You do not have to learn any of them. Two will show you the rest:</p>
+<ul>
+<li><span class="press"><kbd>ctrl+b</kbd> <kbd>a</kbd></span> opens the <a href="#palette">command palette</a>: every action, with its key.</li>
+<li><span class="press"><kbd>ctrl+b</kbd> <kbd>?</kbd></span> shows <a href="#key-help">all keys</a>.</li>
+</ul>
+<p>And the mouse works everywhere: click a pane to type in it, right-click for its menu, drag a border to make room.</p>
+
+<h3 id="five-minutes">Your first five minutes</h3>
+<p>Try this once, and you know enough to work with Liska.</p>
+<ol>
+<li>Press <span class="press"><kbd>ctrl+b</kbd> <kbd>v</kbd></span>. A second shell opens on the right.</li>
+<li>Click the first one, or press <span class="press"><kbd>ctrl+b</kbd> <kbd>h</kbd></span>, to go back to it.</li>
+<li>Press <span class="press"><kbd>ctrl+b</kbd> <kbd>f</kbd></span>. The file manager opens in the folder you are in. Press <kbd>f3</kbd> on a file to read it, and <kbd>q</kbd> to close what you opened.</li>
+<li>Press <span class="press"><kbd>ctrl+b</kbd> <kbd>c</kbd></span> for a new tab, and <span class="press"><kbd>ctrl+b</kbd> <kbd>1</kbd></span> to go back to the first.</li>
+<li>Start something slow, such as a build or a test run.</li>
+<li>Press <span class="press"><kbd>ctrl+b</kbd> <kbd>q</kbd></span>. Liska closes, and you are back in the terminal you started from.</li>
+<li>Type <code>liska</code> again. Everything is there, and your program went on in the meantime.</li>
+</ol>
+</section>
+
+<section aria-labelledby="panes">
+<h2 id="panes">Panes</h2>
+<p>A tab can hold as many panes as fit. You split a pane to get another one.</p>
+
+<h3 id="split">Split</h3>
+<ul>
+<li><span class="press"><kbd>ctrl+b</kbd> <kbd>v</kbd></span> splits to the right.</li>
+<li><span class="press"><kbd>ctrl+b</kbd> <kbd>-</kbd></span> splits down.</li>
+</ul>
+<figure>
+<a href="pictures/split.png"><img src="pictures/split.png" width="1928" height="1000" loading="lazy" alt="A tab with one shell on the left and two on the right, one above the other"></a>
+<figcaption>Split to the right, then the right one down.</figcaption>
+</figure>
+<p>The new pane starts in the same folder. To choose a shell for it, use <span class="press"><kbd>ctrl+b</kbd> <kbd>shift+v</kbd></span>; see <a href="#shells">Choose a shell</a>.</p>
+
+<h3 id="focus">Go to another pane</h3>
+<p>Click it, or press <kbd>ctrl+b</kbd> and then <kbd>h</kbd>, <kbd>j</kbd>, <kbd>k</kbd> or <kbd>l</kbd> for left, down, up, right. <span class="press"><kbd>ctrl+b</kbd> <kbd>tab</kbd></span> goes to the next pane, <span class="press"><kbd>ctrl+b</kbd> <kbd>shift+tab</kbd></span> to the one before.</p>
+<p>The pane with the keyboard has the bright frame.</p>
+
+<h3 id="zoom">Zoom, name and close</h3>
+<ul>
+<li><span class="press"><kbd>ctrl+b</kbd> <kbd>z</kbd></span> makes the pane as large as the tab, and small again. While it is large, the tab shows a <code>Z</code>.</li>
+<li><span class="press"><kbd>ctrl+b</kbd> <kbd>shift+p</kbd></span> gives the pane a name. Without one, it is called after what runs in it.</li>
+<li><span class="press"><kbd>ctrl+b</kbd> <kbd>x</kbd></span> closes the pane. So does leaving the shell, with <code>exit</code>.</li>
+</ul>
+<p class="note"><strong>Careful:</strong> closing a pane ends the program in it, without a question. Only the last pane of a workspace asks first. Closing a tab or a workspace always asks.</p>
+
+<h3 id="resize">Change the size</h3>
+<p>Drag the border between two panes. With the keys, <span class="press"><kbd>ctrl+b</kbd> <kbd>r</kbd></span> starts the resize mode: <kbd>h</kbd> and <kbd>l</kbd> change the width, <kbd>j</kbd> and <kbd>k</kbd> the height, and <kbd>esc</kbd> ends it.</p>
+<figure>
+<a href="pictures/resize-mode.png"><img src="pictures/resize-mode.png" width="1928" height="808" loading="lazy" alt="Two panes, and a bar at the bottom that says RESIZE and names the keys"></a>
+<figcaption>In the resize mode, the bar at the bottom names the keys.</figcaption>
+</figure>
+
+<h3 id="move">Move a pane</h3>
+<p>Take a pane by its name and drag it. The orange area shows where it will land, and says what will happen:</p>
+<ul>
+<li>on <strong>an edge</strong> of another pane, it docks there;</li>
+<li>in <strong>the centre</strong>, the two panes swap places;</li>
+<li>on <strong>a tab</strong>, it moves to that tab.</li>
+</ul>
+<figure>
+<a href="pictures/move-a-pane.png"><img src="pictures/move-a-pane.png" width="1996" height="936" loading="lazy" alt="A pane is being dragged: the lower half of the file manager is orange and says dock below"></a>
+<figcaption>Let go here, and the shell moves below the file manager.</figcaption>
+</figure>
+<p>Press <kbd>esc</kbd> while you drag to leave everything as it was. You can also hold <kbd>alt</kbd> and drag anywhere in the pane. A zoomed pane has to be small again first.</p>
+<p>With the keys, <span class="press"><kbd>ctrl+b</kbd> <kbd>shift+h</kbd></span>, <kbd>shift+j</kbd>, <kbd>shift+k</kbd> and <kbd>shift+l</kbd> swap the pane with its neighbour on that side.</p>
+
+<h3 id="pane-menu">The menu of a pane</h3>
+<p>Right-click a pane for everything you can do with it.</p>
+<figure>
+<a href="pictures/pane-menu.png"><img src="pictures/pane-menu.png" width="1726" height="936" loading="lazy" alt="The menu of a pane, from Split right to Close pane, with the key of each action"></a>
+<figcaption>Each line shows its key, so the menu also teaches the shortcuts.</figcaption>
+</figure>
+<p>Some programs have a right-click menu of their own. Choose <strong>Send right-clicks to pane</strong>, and the program in that pane gets them. Liska's own menu is then on the pane's frame: right-click there, and <strong>Use Liska right-click menu</strong> changes it back.</p>
+</section>
+
+<section aria-labelledby="tabs">
+<h2 id="tabs">Tabs and workspaces</h2>
+<p>Panes live in tabs, and tabs live in workspaces. A good habit is one workspace for each project.</p>
+
+<h3 id="tab-row">Tabs</h3>
+<figure>
+<a href="pictures/tabs.png"><img src="pictures/tabs.png" width="1928" height="744" loading="lazy" alt="Three tabs, and in the panel the tree with the same tabs and their panes"></a>
+<figcaption>Three tabs. The panel shows the same as a tree; a tab gets its own line there once it has a name.</figcaption>
+</figure>
+<ul>
+<li><strong>New:</strong> click <code>+</code>, or press <span class="press"><kbd>ctrl+b</kbd> <kbd>c</kbd></span>.</li>
+<li><strong>Go to:</strong> click it, or press <span class="press"><kbd>ctrl+b</kbd> <kbd>2</kbd></span> for the second. <span class="press"><kbd>ctrl+b</kbd> <kbd>n</kbd></span> is the next, <span class="press"><kbd>ctrl+b</kbd> <kbd>p</kbd></span> the previous.</li>
+<li><strong>Name:</strong> double-click it, or press <span class="press"><kbd>ctrl+b</kbd> <kbd>shift+t</kbd></span>. Without a name of yours, a tab is called after what runs in it.</li>
+<li><strong>Move:</strong> drag it along the row.</li>
+<li><strong>Close:</strong> click <code>×</code>, or press <span class="press"><kbd>ctrl+b</kbd> <kbd>shift+x</kbd></span>. Liska asks first, because everything in the tab ends.</li>
+</ul>
+<figure>
+<a href="pictures/close-a-tab.png"><img src="pictures/close-a-tab.png" width="1928" height="744" loading="lazy" alt="A question in a red frame: Close tab? with confirm and cancel"></a>
+<figcaption><kbd>enter</kbd> closes it, <kbd>esc</kbd> keeps it.</figcaption>
+</figure>
+<p>Right-click a tab for its menu.</p>
+
+<h3 id="workspaces">Workspaces</h3>
+<p>Every workspace is a card in the panel, with the name of its folder and its git branch.</p>
+<figure>
+<a href="pictures/workspaces.png"><img src="pictures/workspaces.png" width="1794" height="936" loading="lazy" alt="The panel with three cards and the open menu of the first"></a>
+<figcaption>The menu of a card. In a git project it can also make a worktree.</figcaption>
+</figure>
+<ul>
+<li><strong>New:</strong> click <code>+ new</code>, or press <span class="press"><kbd>ctrl+b</kbd> <kbd>shift+n</kbd></span>.</li>
+<li><strong>Go to:</strong> click its card, or a line in it.</li>
+<li><strong>Fold and open:</strong> click <code>▸</code> or <code>▾</code>. Liska remembers which cards are open.</li>
+<li><strong>Name:</strong> <span class="press"><kbd>ctrl+b</kbd> <kbd>shift+w</kbd></span>.</li>
+<li><strong>Move:</strong> drag the card up or down.</li>
+<li><strong>Close:</strong> <span class="press"><kbd>ctrl+b</kbd> <kbd>shift+d</kbd></span>. Liska asks first.</li>
+</ul>
+
+<h3 id="strip">Make room</h3>
+<p>Drag the right side of the panel to change its width. <span class="press"><kbd>ctrl+b</kbd> <kbd>b</kbd></span>, or a click on <code>«</code>, folds it into a narrow strip: one number for each workspace, and the circle of its most urgent agent.</p>
+<figure>
+<a href="pictures/narrow-strip.png"><img src="pictures/narrow-strip.png" width="1794" height="808" loading="lazy" alt="The panel as a narrow strip with the numbers 1 to 3 and two circles"></a>
+<figcaption>The strip. <code>»</code> opens the panel again.</figcaption>
+</figure>
+<p>In a terminal narrower than 90 columns, Liska starts with the strip.</p>
+
+<h3 id="navigate">Walk with the arrows</h3>
+<p><span class="press"><kbd>ctrl+b</kbd> <kbd>w</kbd></span> starts the navigate mode.</p>
+<figure>
+<a href="pictures/navigate.png"><img src="pictures/navigate.png" width="1794" height="872" loading="lazy" alt="The navigate mode: a line in the panel is marked, and the bar at the bottom names the keys"></a>
+<figcaption>The arrows walk through every card, tab and window.</figcaption>
+</figure>
+<div class="scroll"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><kbd>up</kbd> <kbd>down</kbd></td><td>Walk through the tree</td></tr>
+<tr><td><kbd>enter</kbd></td><td>Go there</td></tr>
+<tr><td><kbd>space</kbd></td><td>Fold or open the card</td></tr>
+<tr><td><kbd>1</kbd> to <kbd>9</kbd></td><td>Go to that workspace</td></tr>
+<tr><td><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd>, <kbd>tab</kbd></td><td>Go to another pane</td></tr>
+<tr><td><kbd>esc</kbd></td><td>Back</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="navigator">Find a window</h3>
+<p>With many windows, search is faster. <span class="press"><kbd>ctrl+b</kbd> <kbd>g</kbd></span> lists all of them, from every workspace.</p>
+<figure>
+<a href="pictures/navigator.png"><img src="pictures/navigator.png" width="1928" height="1000" loading="lazy" alt="A list of every window by workspace, with the agent&#x27;s name and state on the right"></a>
+<figcaption>Everything that is open, and what each agent does.</figcaption>
+</figure>
+<p>Press <kbd>/</kbd> and type a part of the name. Or show only some agents: <kbd>b</kbd> those that need you, <kbd>w</kbd> working, <kbd>d</kbd> done, <kbd>i</kbd> idle, and <kbd>a</kbd> everything again. <kbd>enter</kbd> goes to the marked line.</p>
+
+<h3 id="worktrees">One folder for each branch</h3>
+<p>Git can keep several branches of a project open at once, each in a folder of its own. It calls such a folder a <em>worktree</em>. Liska makes one for you and opens it as a workspace, so that two agents never write to the same files.</p>
+<figure>
+<a href="pictures/new-worktree.png"><img src="pictures/new-worktree.png" width="1794" height="872" loading="lazy" alt="A window that asks for the branch and shows the folder it will use"></a>
+<figcaption><span class="press"><kbd>ctrl+b</kbd> <kbd>shift+g</kbd></span> suggests a name for the branch. Type your own over it.</figcaption>
+</figure>
+<p>The new card stands under its project, a little to the right.</p>
+<figure>
+<a href="pictures/worktrees.png"><img src="pictures/worktrees.png" width="1794" height="872" loading="lazy" alt="The card count-the-hens stands indented under the card den; an agent works in it"></a>
+<figcaption>An agent works on its own branch, and your files stay as they are.</figcaption>
+</figure>
+<ul>
+<li><strong>Open worktree…</strong> in the card's menu lists worktrees you already have.</li>
+<li><strong>Closing</strong> the card keeps the folder and the branch.</li>
+<li><strong>Delete worktree checkout…</strong> in the palette deletes the folder, after a question. The branch stays.</li>
+</ul>
+<p>New folders go to <code>~/.liska/worktrees</code>; the setting <code>[worktrees] directory</code> changes that.</p>
+</section>
+
+<section aria-labelledby="text">
+<h2 id="text">Shells and text</h2>
+
+<h3 id="shells">Choose a shell</h3>
+<p>On its first start, Liska looks for your shells: PowerShell, Command Prompt, Git Bash and every WSL system on Windows; bash, zsh, fish and others on Linux. <span class="press"><kbd>ctrl+b</kbd> <kbd>shift+v</kbd></span> opens a pane with the one you choose, <span class="press"><kbd>ctrl+b</kbd> <kbd>shift+c</kbd></span> a tab.</p>
+<figure>
+<a href="pictures/choose-a-shell.png"><img src="pictures/choose-a-shell.png" width="1726" height="808" loading="lazy" alt="A list with bash, dash, zsh and fish, and the program behind each"></a>
+<figcaption>Type a few letters to find one, then press <kbd>enter</kbd>.</figcaption>
+</figure>
+<p>Installed a shell later? This adds it to the list:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska profiles detect</code></pre></div>
+<p>The list is in Liska's <a href="#config-file">settings file</a>. There you can also change it, for example to give a shell another folder or your own variables:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>default_profile = "Ubuntu (WSL)"     # opens when you do not choose
+
+[[profiles]]
+name = "Notes"
+command = "/bin/bash"
+cwd = "~/notes"
+env = { EDITOR = "nvim" }</code></pre></div>
+
+<h3 id="copy">Look back and copy</h3>
+<p>Turn the mouse wheel over a pane to see what has scrolled away. Drag over text to mark it: it is copied as soon as you let go. A double click copies one word.</p>
+<p>Without the mouse, press <span class="press"><kbd>ctrl+b</kbd> <kbd>[</kbd></span> for the copy mode.</p>
+<figure>
+<a href="pictures/copy-mode.png"><img src="pictures/copy-mode.png" width="1726" height="872" loading="lazy" alt="The copy mode after a search: every match is marked, and the bar at the bottom says 1 of 5"></a>
+<figcaption>A search in the copy mode. The bar at the bottom counts the matches.</figcaption>
+</figure>
+<div class="scroll"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd></td><td>Move</td></tr>
+<tr><td><kbd>w</kbd> <kbd>b</kbd> <kbd>e</kbd></td><td>Move by words</td></tr>
+<tr><td><kbd>{</kbd> <kbd>}</kbd></td><td>Move by paragraphs</td></tr>
+<tr><td><kbd>/</kbd> <kbd>?</kbd></td><td>Search forward, search back</td></tr>
+<tr><td><kbd>n</kbd> <kbd>N</kbd></td><td>Next match, previous match</td></tr>
+<tr><td><kbd>v</kbd> or <kbd>space</kbd></td><td>Start to mark</td></tr>
+<tr><td><kbd>y</kbd> or <kbd>enter</kbd></td><td>Copy and leave</td></tr>
+<tr><td><kbd>q</kbd> or <kbd>esc</kbd></td><td>Leave</td></tr>
+</tbody>
+</table></div>
+<p><span class="press"><kbd>ctrl+b</kbd> <kbd>e</kbd></span> opens everything the pane has shown in an editor, to search it or save a part. The action <strong>Clear pane</strong> in the palette empties the pane.</p>
+
+<h3 id="links">Open a web address</h3>
+<p>Hold <kbd>ctrl</kbd> and click an address in a pane. It opens in your browser.</p>
+
+<h3 id="palette">The command palette</h3>
+<p><span class="press"><kbd>ctrl+b</kbd> <kbd>a</kbd></span> lists all 53 actions. Type a few letters, and press <kbd>enter</kbd>.</p>
+<figure>
+<a href="pictures/palette.png"><img src="pictures/palette.png" width="1794" height="936" loading="lazy" alt="The command palette with the word split typed: three actions and their keys"></a>
+<figcaption>Actions you used last come first.</figcaption>
+</figure>
+
+<h3 id="key-help">The list of keys</h3>
+<p><span class="press"><kbd>ctrl+b</kbd> <kbd>?</kbd></span> lists every key, also the ones you changed, and what the circles mean. Press <kbd>/</kbd> to search in it.</p>
+<figure>
+<a href="pictures/key-help.png"><img src="pictures/key-help.png" width="1794" height="1000" loading="lazy" alt="The list of keys, with the four circles for agents"></a>
+<figcaption>The same list is <a href="#keys">further down on this page</a>.</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="tools">
+<h2 id="tools">Files, git and text</h2>
+<p>Four tools come with Liska. They run in a pane like any other program, and use the colours of your theme.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Tool</th><th>Start it with</th><th>From any shell</th></tr></thead>
+<tbody>
+<tr><td><a href="#files">Files</a></td><td><span class="press"><kbd>ctrl+b</kbd> <kbd>f</kbd></span></td><td><code>liska files</code></td></tr>
+<tr><td><a href="#git">Git</a></td><td><strong>Open git here</strong> in the palette or a pane's menu</td><td><code>liska git</code></td></tr>
+<tr><td><a href="#edit">Edit</a></td><td><kbd>enter</kbd> on a file</td><td><code>liska edit notes.md</code></td></tr>
+<tr><td><a href="#view">View</a></td><td><kbd>f3</kbd> on a file</td><td><code>liska view notes.md</code></td></tr>
+</tbody>
+</table></div>
+<p>In every tool, the bottom row names the main keys, <kbd>?</kbd> lists them all (<kbd>f1</kbd> in the editor), and <kbd>q</kbd> closes it (<kbd>ctrl+q</kbd> in the editor). The mouse works too.</p>
+
+<h3 id="files">Files</h3>
+<figure>
+<a href="pictures/files.png"><img src="pictures/files.png" width="2030" height="936" loading="lazy" alt="The file manager with names, sizes and dates; a changed file is yellow and new ones are green"></a>
+<figcaption>Colours come from git: yellow is changed, green is new.</figcaption>
+</figure>
+<div class="scroll"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><kbd>enter</kbd></td><td>Open the file, or go into the folder</td></tr>
+<tr><td><kbd>backspace</kbd></td><td>To the folder above</td></tr>
+<tr><td><kbd>f3</kbd> or <kbd>v</kbd></td><td>Read the file</td></tr>
+<tr><td><kbd>f4</kbd> or <kbd>e</kbd></td><td>Edit it</td></tr>
+<tr><td><kbd>f2</kbd> or <kbd>r</kbd></td><td>Rename</td></tr>
+<tr><td><kbd>f5</kbd> or <kbd>c</kbd></td><td>Copy</td></tr>
+<tr><td><kbd>f6</kbd> or <kbd>m</kbd></td><td>Move</td></tr>
+<tr><td><kbd>f7</kbd> or <kbd>d</kbd></td><td>New folder</td></tr>
+<tr><td><kbd>ctrl+n</kbd> or <kbd>f</kbd></td><td>New file</td></tr>
+<tr><td><kbd>f8</kbd> or <kbd>delete</kbd></td><td>Move to the trash, after a question</td></tr>
+<tr><td><kbd>shift+delete</kbd></td><td>Delete for good, after a question</td></tr>
+<tr><td><kbd>f12</kbd> or <kbd>space</kbd></td><td>Details: size, dates, owner, permissions</td></tr>
+<tr><td><kbd>ctrl+f</kbd></td><td>Show only names with these letters</td></tr>
+<tr><td><kbd>ctrl+g</kbd></td><td>Go to a folder you type</td></tr>
+<tr><td><kbd>~</kbd></td><td>Go to your home folder</td></tr>
+<tr><td><kbd>.</kbd></td><td>Hide files that start with a dot, and show them again</td></tr>
+<tr><td><kbd>ctrl+r</kbd></td><td>Read the folder again</td></tr>
+</tbody>
+</table></div>
+<p><strong>Several files at once:</strong> <kbd>insert</kbd> marks one file after another, <kbd>ctrl+a</kbd> marks all, <kbd>+</kbd> asks for a pattern like <code>*.md</code>, and <kbd>*</kbd> turns the marks around. Then copy, move or delete them together.</p>
+<figure>
+<a href="pictures/files-copy.png"><img src="pictures/files-copy.png" width="1928" height="872" loading="lazy" alt="The file manager asks where to copy notes.md"></a>
+<figcaption>Copy and move ask for the place. Type a folder or a new name.</figcaption>
+</figure>
+<p><kbd>enter</kbd> on a <code>.zip</code> or <code>.tar.gz</code> shows the names of what is in it. Opening those files or copying them out is not possible yet.</p>
+
+<h3 id="opening">Where a file opens</h3>
+<p>A file opens beside the file manager. The next one opens in the same place, so your screen does not fill up. A file with unsaved changes is never replaced: the new one gets its own tab.</p>
+<figure>
+<a href="pictures/files-open.png"><img src="pictures/files-open.png" width="2266" height="1000" loading="lazy" alt="The file manager on the left, and a rendered markdown file beside it"></a>
+<figcaption><kbd>f3</kbd> on a markdown file shows it as a page, beside the list.</figcaption>
+</figure>
+<p>You can use your own editor instead of Liska's. Liska takes the <code>editor</code> setting, then the variables <code>$VISUAL</code> and <code>$EDITOR</code>, and its own editor if none is set:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>[tools]
+editor = "nvim"          # "builtin" always takes Liska's own</code></pre></div>
+
+<h3 id="git">Git</h3>
+<p>The git tool shows the changed files of the project. <kbd>enter</kbd> on a file opens what changed beside it.</p>
+<figure>
+<a href="pictures/git.png"><img src="pictures/git.png" width="2164" height="872" loading="lazy" alt="The git tool with one file not staged and one staged; the change of the second is shown beside it"></a>
+<figcaption>Red lines went away, green lines are new.</figcaption>
+</figure>
+<div class="scroll"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><kbd>s</kbd></td><td>Stage: the file goes into the next commit</td></tr>
+<tr><td><kbd>u</kbd></td><td>Take it out again</td></tr>
+<tr><td><kbd>enter</kbd></td><td>Show what changed</td></tr>
+<tr><td><kbd>backspace</kbd></td><td>Throw the changes away, after a question</td></tr>
+<tr><td><kbd>e</kbd></td><td>Edit the file</td></tr>
+<tr><td><kbd>space</kbd></td><td>Details</td></tr>
+<tr><td><kbd>tab</kbd></td><td>To the buttons at the bottom</td></tr>
+<tr><td><kbd>ctrl+r</kbd></td><td>Read the status again</td></tr>
+</tbody>
+</table></div>
+<p><strong>To commit:</strong> stage the files, press <kbd>tab</kbd> until <strong>Commit</strong> is marked, and press <kbd>enter</kbd>. Write your message, then go to <strong>Commit</strong> with <kbd>tab</kbd>.</p>
+<figure>
+<a href="pictures/git-commit.png"><img src="pictures/git-commit.png" width="1928" height="936" loading="lazy" alt="A box for the message, with the title Commit 2 files to den (main)"></a>
+<figcaption>The title says how many files go to which branch.</figcaption>
+</figure>
+<p>At the top are the project and its branch, and how many commits you are ahead (<code>↑</code>) and behind (<code>↓</code>). Click the branch to see how far another one is; this only looks and does not switch to it. Pushing, pulling and the history are not in this tool: use <code>git push</code>, <code>git pull</code> and <code>git log</code> in a shell.</p>
+<p>To see one file's change without the list:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska diff notes.md
+liska diff notes.md --staged</code></pre></div>
+
+<h3 id="edit">Edit</h3>
+<figure>
+<a href="pictures/edit.png"><img src="pictures/edit.png" width="1928" height="936" loading="lazy" alt="The editor with a Python file, a search for items and its four matches"></a>
+<figcaption>The coloured line numbers are changes since the last commit. Behind the current line stands who changed it last.</figcaption>
+</figure>
+<div class="scroll"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><kbd>ctrl+s</kbd></td><td>Save</td></tr>
+<tr><td><kbd>ctrl+z</kbd> <kbd>ctrl+y</kbd></td><td>Undo, redo</td></tr>
+<tr><td><kbd>ctrl+f</kbd></td><td>Find; <kbd>enter</kbd> goes to the next match</td></tr>
+<tr><td><kbd>ctrl+h</kbd></td><td>Find and replace</td></tr>
+<tr><td><kbd>ctrl+g</kbd></td><td>Go to a line</td></tr>
+<tr><td><kbd>f7</kbd></td><td>Go to the next change since the last commit</td></tr>
+<tr><td><kbd>ctrl+c</kbd> <kbd>ctrl+x</kbd> <kbd>ctrl+v</kbd></td><td>Copy, cut, paste</td></tr>
+<tr><td><kbd>ctrl+a</kbd></td><td>Mark everything</td></tr>
+<tr><td><kbd>ctrl+d</kbd></td><td>Duplicate the line</td></tr>
+<tr><td><kbd>f8</kbd></td><td>Delete the line</td></tr>
+<tr><td><kbd>alt+,</kbd> <kbd>alt+.</kbd></td><td>Fold a block, open it</td></tr>
+<tr><td><kbd>ctrl+q</kbd></td><td>Close</td></tr>
+</tbody>
+</table></div>
+<p>In the find bar, click <code>Aa</code> to tell capital letters from small ones, and <code>.*</code> to search with a pattern.</p>
+<figure>
+<a href="pictures/unsaved.png"><img src="pictures/unsaved.png" width="1928" height="872" loading="lazy" alt="The editor asks: Save changes before closing? with Save, Discard and Cancel"></a>
+<figcaption>Nothing gets lost: a file with changes asks before it closes. The pane's frame shows <code>[+]</code>.</figcaption>
+</figure>
+<p><code>liska edit den.py --line 8</code> opens a file at a line.</p>
+
+<h3 id="view">View</h3>
+<p>View is for reading. It shows markdown as a page, with tables, links and coloured code, and other files as coloured text. When the file changes, the page follows.</p>
+<figure>
+<a href="pictures/view.png"><img src="pictures/view.png" width="1794" height="1000" loading="lazy" alt="A markdown file with a heading, a table, a piece of code and a list"></a>
+<figcaption>A README, the way it is meant to look.</figcaption>
+</figure>
+<div class="scroll"><table>
+<thead><tr><th>Key</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><kbd>up</kbd> <kbd>down</kbd>, wheel</td><td>Scroll</td></tr>
+<tr><td><kbd>enter</kbd>, click</td><td>Follow a link</td></tr>
+<tr><td><kbd>backspace</kbd></td><td>Back</td></tr>
+<tr><td><kbd>ctrl+f</kbd></td><td>Find</td></tr>
+<tr><td><kbd>ctrl+e</kbd></td><td>The page, or its source</td></tr>
+<tr><td><kbd>ctrl+c</kbd></td><td>Copy what is marked</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="new-pane">In a pane of its own</h3>
+<p>Typed in a shell, a tool uses that shell's pane until you close it. To open it beside the shell instead:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska files --new-pane
+liska view README.md --direction down</code></pre></div>
+
+<h3 id="wsl">Files in WSL</h3>
+<p>On Windows, open a tool from a pane with a WSL shell, and it shows the Linux folder you are in. There is nothing to install in WSL. It is slower than a Windows folder: git needs about two seconds.</p>
+</section>
+
+<section aria-labelledby="agents">
+<h2 id="agents">Agents</h2>
+<p>Liska knows when a coding agent runs in a pane, and what it is doing.</p>
+
+<h3 id="states">See who needs you</h3>
+<p>A window with an agent in it has a circle in the panel:</p>
+<ul class="states">
+  <li><b class="t red"><i class="dot needs"></i>needs you</b><span>Its card turns red.</span></li>
+  <li><b class="t yellow"><i class="dot working"></i>working</b><span>Nothing for you to do.</span></li>
+  <li><b class="t teal"><i class="dot done"></i>done</b><span>Finished, and you have not looked yet.</span></li>
+  <li><b class="t green"><i class="dot idle"></i>idle</b><span>Waiting for its next task.</span></li>
+</ul>
+<figure>
+<a href="pictures/agents.png"><img src="pictures/agents.png" width="1996" height="1000" loading="lazy" alt="Four cards: claude is working, claude is done, codex asks something in a red card, gemini is idle"></a>
+<figcaption>Four projects at a glance. The red one waits for an answer.</figcaption>
+</figure>
+<p>The same circles stand on the tabs. The top of the panel counts the agents that need you. Click the count, and you are at the next one; click again for the one after that.</p>
+<p>In the menu at the bottom of the panel, <strong>sort agents by urgency</strong> puts those that need you first within a card.</p>
+<p>Liska recognises these agents by their programs:</p>
+<p><em>Claude Code, Codex, Gemini CLI, Copilot, Cursor, opencode, Amp, Antigravity, Cline, Devin, Droid, Grok, Hermes, Kilo, Kimi, Kiro, Letta, Maki, Mastra Code, Muse, omp, pi, Qoder and Qwen Code.</em></p>
+<p class="note">Agent states are tested with a stand-in for Claude Code, on Linux; the pictures here show that stand-in. If a real agent gets the wrong circle, <a href="https://github.com/liska-dev/liska/issues">please tell us</a>.</p>
+
+<h3 id="notifications">Messages and sounds</h3>
+<p>An agent in another tab or workspace can call you. Sounds are on from the start; messages you turn on. Press <span class="press"><kbd>ctrl+b</kbd> <kbd>s</kbd></span>, then <kbd>tab</kbd> to go to <strong>sound</strong> or <strong>toasts</strong>.</p>
+<figure>
+<a href="pictures/notification.png"><img src="pictures/notification.png" width="1996" height="872" loading="lazy" alt="A small message in the corner: codex needs attention, attic"></a>
+<figcaption>A message inside Liska. Click it, or press <span class="press"><kbd>ctrl+b</kbd> <kbd>o</kbd></span>, to go to the agent.</figcaption>
+</figure>
+<div class="scroll"><table>
+<thead><tr><th>Toasts</th><th>Where the message appears</th></tr></thead>
+<tbody>
+<tr><td>off</td><td>Nowhere</td></tr>
+<tr><td>inside liska</td><td>In a corner of Liska</td></tr>
+<tr><td>via terminal</td><td>Your terminal shows it on the desktop, if it can</td></tr>
+<tr><td>via system</td><td>Your system shows it</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="integrations">Connect your agents</h3>
+<p>Liska sees most of what it needs on the agent's screen. A connection makes it more exact: the agent itself says what it does, if it can, and Liska can continue its conversation after a restart.</p>
+<p>Press <span class="press"><kbd>ctrl+b</kbd> <kbd>s</kbd></span> and go to <strong>integrations</strong>.</p>
+<figure>
+<a href="pictures/integrations.png"><img src="pictures/integrations.png" width="1794" height="1000" loading="lazy" alt="The list of agents in the settings: claude is available, the others are not found"></a>
+<figcaption><code>+</code> is an agent on your computer that you can connect.</figcaption>
+</figure>
+<p>Or type it:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska integration status
+liska integration install claude
+liska integration uninstall claude</code></pre></div>
+<p>This adds a small file or entry to that agent's own settings, and <code>uninstall</code> takes it out.</p>
+
+<h3 id="resume">Continue after a restart</h3>
+<p>When you stop Liska and start it again, connected agents go on with the conversation they had. To turn that off:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>[session]
+resume_agents_on_restore = false</code></pre></div>
+<p>You can also start and ask agents from a script: see <a href="#agent-commands">Let agents work for you</a>.</p>
+</section>
+
+<section aria-labelledby="sessions">
+<h2 id="sessions">Leave and come back</h2>
+<p>Liska has two parts: a server that runs your programs, and the window you look at. Closing the window does not touch the programs.</p>
+
+<h3 id="detach">Leave</h3>
+<p>Press <span class="press"><kbd>ctrl+b</kbd> <kbd>q</kbd></span>, or just close the terminal. Type <code>liska</code> to come back.</p>
+<p>You can open Liska in two terminals at once. Both have the same workspaces, and each can look at another tab.</p>
+
+<h3 id="stop">Stop</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska server stop</code></pre></div>
+<p>This ends Liska <strong>and every program in it</strong>. The next <code>liska</code> builds your workspaces, tabs and panes again: shells start in the folder they were in, tools open the same place, and <a href="#integrations">connected agents</a> go on with their conversation. Other programs you start again yourself. The same happens after your computer restarts.</p>
+<p>What the panes showed is not kept, unless you want it. The text is then stored on your disk:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>[experimental]
+pane_history = true</code></pre></div>
+
+<h3 id="forget">Start fresh</h3>
+<p>To begin again with one empty window:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska server stop --forget</code></pre></div>
+<p>Your settings stay. A copy of the old layout goes to the folder <code>session-backups</code>, beside your settings.</p>
+
+<h3 id="named-sessions">More than one Liska</h3>
+<p>A session is a Liska of its own, with its own workspaces. Give it a name to start one:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska --session work
+liska session list
+liska session stop work
+liska session delete work</code></pre></div>
+<p>The settings are the same for all. Without a name you are in the session called <code>default</code>, which cannot be deleted.</p>
+</section>
+
+<section aria-labelledby="settings">
+<h2 id="settings">Make it yours</h2>
+
+<h3 id="themes">Themes</h3>
+<p><span class="press"><kbd>ctrl+b</kbd> <kbd>s</kbd></span> opens the settings. Walk through the 20 themes with the arrows: Liska changes at once, tools included. <kbd>enter</kbd> keeps the theme, <kbd>esc</kbd> goes back to the old one.</p>
+<figure>
+<a href="pictures/themes.png"><img src="pictures/themes.png" width="1928" height="1000" loading="lazy" alt="The settings with the list of themes; tokyo-night is marked, and all of Liska is blue"></a>
+<figcaption>Trying <code>tokyo-night</code>. The tick is at the theme you have.</figcaption>
+</figure>
+<figure>
+<a href="pictures/liska-light.png"><img src="pictures/liska-light.png" width="2030" height="936" loading="lazy" alt="Liska in its light theme, with a shell and a markdown page"></a>
+<figcaption><code>liska-light</code>, the fox on the snow. Light themes also work in a dark terminal.</figcaption>
+</figure>
+<p>To follow your system, light by day and dark by night:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>[theme]
+auto_switch = true
+dark_name = "liska"
+light_name = "liska-light"</code></pre></div>
+<p>And to change single colours of a theme:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>[theme.custom]
+accent = "#f5c2e7"
+panel_bg = "reset"       # the background of your terminal</code></pre></div>
+
+<h3 id="config-file">The settings file</h3>
+<p>Everything else is in one text file:</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>System</th><th>File</th></tr></thead>
+<tbody>
+<tr><td>Linux, macOS</td><td><code>~/.config/liska/config.toml</code></td></tr>
+<tr><td>Windows</td><td><code>%APPDATA%\liska\config.toml</code></td></tr>
+</tbody>
+</table></div>
+<p>It holds only what you change. After saving, press <span class="press"><kbd>ctrl+b</kbd> <kbd>shift+r</kbd></span> to use it. These two commands help:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska config check
+liska --default-config</code></pre></div>
+<p>The first finds mistakes; the second prints every setting with an explanation. The table <a href="#all-settings">All settings</a> has them too.</p>
+<p>A mistake never stops Liska. It says so in the top row, and uses the standard value for that setting. If it cannot read the file at all, it uses the standard values for everything until you mend it.</p>
+
+<h3 id="own-keys">Your own keys</h3>
+<p>Each action has a name, and <code>[keys]</code> gives it a key. <code>prefix+</code> means: after ctrl+b.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>[keys]
+prefix = "ctrl+a"            # instead of ctrl+b
+split_vertical = "prefix+|"
+next_agent = "alt+n"         # no ctrl+b needed
+open_git = "prefix+i"</code></pre></div>
+<p>An empty text, <code>""</code>, takes a key away. If a key with alt or cmd does nothing, your terminal probably keeps it for itself; keys with ctrl and a letter are the safest.</p>
+<p><code>liska config reset-keys</code> brings all standard keys back, and keeps a copy of your file.</p>
+
+<h3 id="own-commands">Your own commands</h3>
+<p>A key can also start a program of yours:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>[[keys.command]]
+key = "prefix+alt+t"
+type = "popup"               # in a window over everything
+command = "python3 test_den.py; read _"
+width = "60%"
+height = "50%"</code></pre></div>
+<figure>
+<a href="pictures/popup.png"><img src="pictures/popup.png" width="1928" height="936" loading="lazy" alt="A small window over the shell with the result of the tests, and a clock at the top right"></a>
+<figcaption>The popup from the example above. The clock at the top right is the example below.</figcaption>
+</figure>
+<p><code>type</code> is one of three: <code>popup</code> opens over your panes, <code>pane</code> opens a pane that closes when the program ends, and <code>shell</code> runs it unseen.</p>
+
+<h3 id="tab-bar">Something at the end of the tab row</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>[ui]
+tab_bar_right = [
+  { type = "text", text = "den" },
+  { type = "datetime", format = "%H:%M" },
+]</code></pre></div>
+<p>You can also use <code>hostname</code>, <code>zoom</code> (shows when a pane is zoomed), and <code>command</code>, which shows what a program of yours prints: <code class="long">{ type = "command", command = "status.sh", interval_seconds = 10 }</code>.</p>
+
+<h3 id="frames">Fewer lines, more room</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>[ui]
+pane_borders = "auto"                # no frame around a single pane
+hide_tab_bar_when_single_tab = true
+sidebar_collapsed_mode = "hidden"    # fold the panel away completely</code></pre></div>
+
+<h3 id="phone">On a phone or in a small window</h3>
+<p>At 64 columns or less, Liska shows one pane at a time. The panel becomes a line at the top, and <strong>switch</strong> opens everything else.</p>
+<figure class="phone">
+<a href="pictures/phone.png"><img src="pictures/phone.png" width="816" height="808" loading="lazy" alt="Liska on a narrow screen: a line with the workspace, one agent that is done, and a switch button"></a>
+<figcaption>One pane, as wide as the screen.</figcaption>
+</figure>
+<figure class="phone">
+<a href="pictures/phone-switch.png"><img src="pictures/phone-switch.png" width="816" height="808" loading="lazy" alt="The switch page: agents, workspaces, tabs and the menu, one below the other"></a>
+<figcaption>Behind <strong>switch</strong>: agents first, then workspaces, tabs and the menu.</figcaption>
+</figure>
+<p>So you can look after your agents from a phone: connect to your computer with ssh, and type <code>liska</code> there.</p>
+</section>
+
+<section aria-labelledby="scripts">
+<h2 id="scripts">Commands for scripts</h2>
+<p>Almost everything you can do in Liska, a script can do too, and so can an agent. Run the commands in any pane.</p>
+
+<h3 id="ids">How it works</h3>
+<p>Every workspace, tab and pane has a short name, like <code>w1</code>, <code>w1:t1</code> and <code>w1:p2</code>. In a pane, <code>$LISKA_PANE_ID</code> is its own. The answers are JSON, so that a script can read them.</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska pane list
+liska workspace create --label docs --cwd ~/docs
+liska tab create --label tests
+liska pane split w1:p1 --direction down</code></pre></div>
+<p>Add <code>--no-focus</code>, and you stay where you are.</p>
+
+<h3 id="run-and-wait">Run something and wait for it</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska pane run w1:p2 "python3 test_den.py"
+liska pane wait-output w1:p2 --match OK --timeout 60000
+liska pane read w1:p2 --lines 20
+liska notification show "Tests are green" --body den</code></pre></div>
+<p><code>wait-output</code> ends when the text appears; after the timeout, in milliseconds, it ends with an error. <code>send-text</code> and <code>send-keys</code> type into a pane, as you would.</p>
+
+<h3 id="agent-commands">Let agents work for you</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska agent list
+liska agent start helper --kind claude --pane w1:p3
+liska agent prompt helper "Write a test for den.py" --wait
+liska agent read helper --lines 40</code></pre></div>
+<p><code>start</code> needs a pane where a shell is waiting. <code>prompt --wait</code> comes back when the agent has finished or needs you. <code class="long">liska agent wait helper --until idle --until blocked</code> waits without asking anything.</p>
+<p>To teach an agent to use Liska itself, give it the text that <code>liska --skill</code> prints.</p>
+<p>If Liska does not know your agent, or shows the wrong circle, a script can tell it:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska pane report-agent "$LISKA_PANE_ID" --source my-script --agent helper --state blocked --message "Which branch?"</code></pre></div>
+<p><code>liska agent explain w1:p3</code> tells why an agent has the state it has.</p>
+
+<h3 id="worktree-commands">Worktrees</h3>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska worktree create --branch count-the-hens
+liska worktree list
+liska worktree remove --workspace w2</code></pre></div>
+
+<h3 id="completion">Finish commands with tab</h3>
+<p>Your shell can complete Liska's commands. For bash:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska completion bash &gt; ~/.local/share/bash-completion/completions/liska</code></pre></div>
+<p>Others are <code>zsh</code>, <code>fish</code>, <code>powershell</code> and <code>elvish</code>.</p>
+</section>
+
+<section aria-labelledby="reference">
+<h2 id="reference">Look it up</h2>
+
+<h3 id="keys">All keys</h3>
+<p>Press <kbd>ctrl+b</kbd>, let go, then the key. Names like <code>split_vertical</code> are for <a href="#own-keys">your own keys</a>.</p>
+<p>Where no key is given, there is none from the start: use the palette, or choose one.</p>
+<div class="scroll"><table class="keylist stack">
+<thead><tr><th>Key</th><th>What it does</th><th>Name</th></tr></thead>
+<tbody>
+<tr><th colspan="3" scope="rowgroup">Panes</th></tr>
+<tr><td><kbd>v</kbd></td><td>Split right</td><td><code>split_vertical</code></td></tr>
+<tr><td><kbd>-</kbd></td><td>Split down</td><td><code>split_horizontal</code></td></tr>
+<tr><td><kbd>shift+v</kbd></td><td>New pane with a shell of your choice</td><td><code>new_pane_with_profile</code></td></tr>
+<tr><td><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd></td><td>Go left, down, up, right</td><td><code>focus_pane_left</code>, <code>_down</code>, <code>_up</code>, <code>_right</code></td></tr>
+<tr><td><kbd>tab</kbd></td><td>Next pane</td><td><code>cycle_pane_next</code></td></tr>
+<tr><td><kbd>shift+tab</kbd></td><td>Previous pane</td><td><code>cycle_pane_previous</code></td></tr>
+<tr><td>–</td><td>The pane you were in before</td><td><code>last_pane</code></td></tr>
+<tr><td><kbd>z</kbd></td><td>Zoom</td><td><code>zoom</code></td></tr>
+<tr><td><kbd>r</kbd></td><td>Resize mode</td><td><code>resize_mode</code></td></tr>
+<tr><td>–</td><td>Resize at once</td><td><code>resize_pane_left</code>, <code>_down</code>, <code>_up</code>, <code>_right</code></td></tr>
+<tr><td><kbd>shift+h</kbd> <kbd>shift+j</kbd> <kbd>shift+k</kbd> <kbd>shift+l</kbd></td><td>Swap with the pane on that side</td><td><code>swap_pane_left</code>, <code>_down</code>, <code>_up</code>, <code>_right</code></td></tr>
+<tr><td><kbd>shift+p</kbd></td><td>Rename</td><td><code>rename_pane</code></td></tr>
+<tr><td><kbd>x</kbd></td><td>Close, without a question</td><td><code>close_pane</code></td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup">Tabs</th></tr>
+<tr><td><kbd>c</kbd></td><td>New tab</td><td><code>new_tab</code></td></tr>
+<tr><td><kbd>shift+c</kbd></td><td>New tab with a shell of your choice</td><td><code>new_tab_with_profile</code></td></tr>
+<tr><td><kbd>1</kbd> to <kbd>9</kbd></td><td>Go to that tab</td><td><code>switch_tab</code></td></tr>
+<tr><td><kbd>n</kbd> <kbd>p</kbd></td><td>Next tab, previous tab</td><td><code>next_tab</code>, <code>previous_tab</code></td></tr>
+<tr><td>–</td><td>Move the tab left or right</td><td><code>move_tab_previous</code>, <code>move_tab_next</code></td></tr>
+<tr><td><kbd>shift+t</kbd></td><td>Rename</td><td><code>rename_tab</code></td></tr>
+<tr><td><kbd>shift+x</kbd></td><td>Close, after a question</td><td><code>close_tab</code></td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup">Workspaces</th></tr>
+<tr><td><kbd>shift+n</kbd></td><td>New workspace</td><td><code>new_workspace</code></td></tr>
+<tr><td><kbd>w</kbd></td><td>Navigate mode</td><td><code>workspace_picker</code></td></tr>
+<tr><td><kbd>g</kbd></td><td>Find a window</td><td><code>goto</code></td></tr>
+<tr><td>–</td><td>Previous, next workspace</td><td><code>previous_workspace</code>, <code>next_workspace</code></td></tr>
+<tr><td>–</td><td>Go to that workspace</td><td><code>switch_workspace</code></td></tr>
+<tr><td><kbd>shift+w</kbd></td><td>Rename</td><td><code>rename_workspace</code></td></tr>
+<tr><td><kbd>shift+d</kbd></td><td>Close, after a question</td><td><code>close_workspace</code></td></tr>
+<tr><td><kbd>shift+g</kbd></td><td>New worktree</td><td><code>new_worktree</code></td></tr>
+<tr><td>–</td><td>Open or delete a worktree</td><td><code>open_worktree</code>, <code>remove_worktree</code></td></tr>
+<tr><td><kbd>b</kbd></td><td>The panel, or the narrow strip</td><td><code>toggle_sidebar</code></td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup">Agents</th></tr>
+<tr><td>–</td><td>Previous, next agent</td><td><code>previous_agent</code>, <code>next_agent</code></td></tr>
+<tr><td>–</td><td>Go to that agent</td><td><code>focus_agent</code></td></tr>
+<tr><td><kbd>o</kbd></td><td>Go to what the last message is about</td><td><code>open_notification_target</code></td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup">Tools and text</th></tr>
+<tr><td><kbd>f</kbd></td><td>Files</td><td><code>open_files</code></td></tr>
+<tr><td>–</td><td>Git</td><td><code>open_git</code></td></tr>
+<tr><td><kbd>[</kbd></td><td>Copy mode</td><td><code>copy_mode</code></td></tr>
+<tr><td><kbd>e</kbd></td><td>Open what the pane has shown in an editor</td><td><code>edit_scrollback</code></td></tr>
+<tr><td>–</td><td>Empty the pane</td><td><code>clear_pane</code></td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup">Liska</th></tr>
+<tr><td><kbd>a</kbd></td><td>Command palette</td><td><code>command_palette</code></td></tr>
+<tr><td><kbd>?</kbd></td><td>All keys</td><td><code>help</code></td></tr>
+<tr><td><kbd>s</kbd></td><td>Settings</td><td><code>settings</code></td></tr>
+<tr><td><kbd>shift+r</kbd></td><td>Read the settings file again</td><td><code>reload_config</code></td></tr>
+<tr><td><kbd>q</kbd></td><td>Leave; everything keeps running</td><td><code>detach</code></td></tr>
+</tbody>
+</table></div>
+<p>In the <a href="#navigate">navigate mode</a>, these can be changed too: <code>navigate_workspace_up</code>, <code>navigate_workspace_down</code>, <code>navigate_pane_left</code>, <code>navigate_pane_down</code>, <code>navigate_pane_up</code> and <code>navigate_pane_right</code>.</p>
+<p>A key for numbers is written with its range: <code class="long">switch_workspace = "prefix+alt+1..9"</code>.</p>
+
+<h3 id="mouse">The mouse</h3>
+<div class="scroll"><table>
+<thead><tr><th>Do this</th><th>To</th></tr></thead>
+<tbody>
+<tr><td>Click a pane</td><td>Type in it</td></tr>
+<tr><td>Drag over text</td><td>Mark and copy it</td></tr>
+<tr><td>Double-click a word</td><td>Copy it</td></tr>
+<tr><td>Wheel</td><td>Look back</td></tr>
+<tr><td>Ctrl+click an address</td><td>Open it in the browser</td></tr>
+<tr><td>Right-click a pane, tab or card</td><td>Open its menu</td></tr>
+<tr><td>Drag a border</td><td>Change the size</td></tr>
+<tr><td>Drag a pane by its name, or with alt</td><td>Move the pane</td></tr>
+<tr><td>Click a tab, its <code>×</code>, or <code>+</code></td><td>Go there, close it, make a new one</td></tr>
+<tr><td>Double-click a tab</td><td>Rename it</td></tr>
+<tr><td>Drag a tab or a card</td><td>Change the order</td></tr>
+<tr><td>Click a line in the panel</td><td>Go to that window</td></tr>
+<tr><td>Click <code>▸</code> or <code>▾</code></td><td>Open or fold a card</td></tr>
+<tr><td>Click <strong>needs you</strong></td><td>Go to the next agent that waits</td></tr>
+<tr><td>Drag the panel's right side</td><td>Change its width</td></tr>
+</tbody>
+</table></div>
+<p>Most terminals mark text their own way while you hold <kbd>shift</kbd>. To give the mouse back to your terminal for good, set <code>mouse_capture = false</code> under <code>[ui]</code>.</p>
+
+<h3 id="all-settings">All settings</h3>
+<p>Write a setting under the heading it stands under here, as in the examples above.</p>
+<div class="scroll"><table class="setlist stack">
+<thead><tr><th>Setting</th><th>Usual value</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><th colspan="3" scope="rowgroup">At the top of the file <span>These stand before the first [section].</span></th></tr>
+<tr><td><code>onboarding</code></td><td><code>true</code></td><td>Show the welcome window. Liska sets it to <code>false</code> once you have seen it</td></tr>
+<tr><td><code>default_profile</code></td><td>your login shell; on Windows PowerShell</td><td>The <a href="#shells">shell</a> that opens when you do not choose</td></tr>
+<tr><td><code>profiles_detected</code></td><td></td><td>Liska has looked for your shells</td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[[profiles]]</code> <span>One for each shell.</span></th></tr>
+<tr><td><code>name</code>, <code>command</code></td><td></td><td>What it is called in the list, and its program</td></tr>
+<tr><td><code>args</code>, <code>cwd</code>, <code>env</code></td><td></td><td>Its options, its first folder, and extra variables</td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[theme]</code> <span>See <a href="#themes">Themes</a>.</span></th></tr>
+<tr><td><code>name</code></td><td><code>"liska"</code></td><td>The theme</td></tr>
+<tr><td><code>auto_switch</code></td><td><code>false</code></td><td>Follow the light or dark look of your terminal</td></tr>
+<tr><td><code>dark_name</code>, <code>light_name</code></td><td><code>"liska"</code>, <code>"liska-light"</code></td><td>The two themes for <code>auto_switch</code></td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[theme.custom]</code> <span>Colours that replace the theme's: <code>"#rrggbb"</code>, a name, <code>"rgb(r,g,b)"</code>. <code>[theme.custom.light]</code> and <code>[theme.custom.dark]</code> are for one of the two looks.</span></th></tr>
+<tr><td><code>accent</code>, <code>text</code>, <code>red</code>, <code>green</code></td><td></td><td>Single colours</td></tr>
+<tr><td><code>panel_bg</code>, <code>sidebar_bg</code></td><td></td><td>The background, and the panel's; <code>"reset"</code> leaves it to the terminal</td></tr>
+<tr><td><code>active_row_bg</code>, <code>selection_bg</code></td><td></td><td>The line you are at, and marked text</td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[terminal]</code> <span>What happens in the panes.</span></th></tr>
+<tr><td><code>default_shell</code></td><td><code>""</code></td><td>The program for new panes when there is no profile; empty means <code>$SHELL</code></td></tr>
+<tr><td><code>shell_mode</code></td><td><code>"auto"</code></td><td><code>"login"</code> or <code>"non_login"</code> for shells; <code>auto</code> takes login shells on macOS</td></tr>
+<tr><td><code>new_cwd</code></td><td><code>"follow"</code></td><td>First folder of a new pane: that of the pane before it, <code>"home"</code>, <code>"current"</code>, or a folder</td></tr>
+<tr><td><code>kitty_graphics</code></td><td><code>true</code></td><td>Show pictures from programs, in terminals that can do it</td></tr>
+<tr><td><code>kitty_graphics_file_media</code></td><td><code>false</code></td><td>Let programs name a picture file to show. They can then learn which files exist</td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[keys]</code> <span>See <a href="#own-keys">Your own keys</a> and <a href="#keys">All keys</a>.</span></th></tr>
+<tr><td><code>prefix</code></td><td><code>"ctrl+b"</code></td><td>The key before all others</td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[[keys.command]]</code> <span>See <a href="#own-commands">Your own commands</a>.</span></th></tr>
+<tr><td><code>key</code>, <code>type</code>, <code>command</code></td><td></td><td>The key, <code>"popup"</code>, <code>"pane"</code> or <code>"shell"</code>, and what to run. On Windows, <code>cmd.exe</code> runs it</td></tr>
+<tr><td><code>width</code>, <code>height</code></td><td></td><td>Size of a popup, in cells or like <code>"80%"</code></td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[keys.indexed]</code> <span>The older way to give keys to numbers; <code>switch_tab</code>, <code>switch_workspace</code> and <code>focus_agent</code> are the new one.</span></th></tr>
+<tr><td><code>tabs</code>, <code>workspaces</code>, <code>agents</code></td><td><code>""</code></td><td>Keys to hold with a number, like <code>"ctrl"</code></td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[ui]</code> <span>What you see.</span></th></tr>
+<tr><td><code>sidebar_width</code></td><td><code>28</code></td><td>Width of the panel</td></tr>
+<tr><td><code>sidebar_min_width</code>, <code>sidebar_max_width</code></td><td><code>18</code>, <code>36</code></td><td>How far you can drag it</td></tr>
+<tr><td><code>sidebar_start_collapsed</code></td><td><code>false</code></td><td>Start with the narrow strip</td></tr>
+<tr><td><code>sidebar_collapsed_mode</code></td><td><code>"compact"</code></td><td><code>"hidden"</code> shows no strip at all</td></tr>
+<tr><td><code>sidebar_auto_collapse_width</code></td><td><code>90</code></td><td>Narrower than this, the panel is a strip; <code>0</code> turns that off</td></tr>
+<tr><td><code>mobile_width_threshold</code></td><td><code>64</code></td><td>At this width or less, Liska looks as <a href="#phone">on a phone</a></td></tr>
+<tr><td><code>pane_borders</code></td><td><code>"always"</code></td><td><code>"auto"</code> frames only split panes, <code>"off"</code> none</td></tr>
+<tr><td><code>pane_outer_borders</code></td><td><code>true</code></td><td>Lines along the outside too</td></tr>
+<tr><td><code>pane_gaps</code></td><td><code>true</code></td><td>Every pane has its own frame; <code>false</code> lets neighbours share a line</td></tr>
+<tr><td><code>pane_titles</code></td><td><code>true</code></td><td>Names in the frames. You drag a pane by its name</td></tr>
+<tr><td><code>pane_scrollbars</code></td><td><code>true</code></td><td>A bar at the side while you look back</td></tr>
+<tr><td><code class="long">show_agent_labels_on_pane_borders</code></td><td><code>false</code></td><td>Agents' names in the frames, also without <code>pane_titles</code></td></tr>
+<tr><td><code>hide_tab_bar_when_single_tab</code></td><td><code>false</code></td><td>No tab row while there is only one tab</td></tr>
+<tr><td><code>tab_bar_position</code></td><td><code>"top"</code></td><td>Or <code>"bottom"</code></td></tr>
+<tr><td><code>tab_bar_right</code></td><td><code>[]</code></td><td>What stands at the <a href="#tab-bar">end of the tab row</a></td></tr>
+<tr><td><code>tab_bar_right_separator</code></td><td><code>" "</code></td><td>What stands between those</td></tr>
+<tr><td><code>window_title</code></td><td><code>"{hostname}: {workspace}"</code></td><td>The title of your terminal window. Also <code>{tab}</code>, <code>{pane}</code>, <code>{terminal_title}</code>; <code>""</code> leaves it alone</td></tr>
+<tr><td><code>agent_panel_sort</code></td><td><code>"spaces"</code></td><td><code>"priority"</code> puts agents that need you first</td></tr>
+<tr><td><code>accent</code></td><td></td><td>The colour of frames and of what is chosen, for any theme</td></tr>
+<tr><td><code>confirm_close</code></td><td><code>true</code></td><td>Ask before a tab or a workspace closes</td></tr>
+<tr><td><code>prompt_new_tab_name</code></td><td><code>false</code></td><td>Ask for a name for each new tab</td></tr>
+<tr><td><code>prompt_new_workspace_name</code></td><td><code>false</code></td><td>Ask for a name for each new workspace</td></tr>
+<tr><td><code>mouse_capture</code></td><td><code>true</code></td><td><code>false</code> gives the mouse back to your terminal</td></tr>
+<tr><td><code>mouse_scroll_lines</code></td><td><code>3</code></td><td>Lines for each step of the wheel</td></tr>
+<tr><td><code>copy_on_select</code></td><td><code>true</code></td><td>Copy as soon as text is marked; <code>false</code> waits for ctrl+c</td></tr>
+<tr><td><code>pane_drag_modifier</code></td><td><code>"alt"</code></td><td>The key to hold to drag a pane anywhere; <code>"none"</code> turns it off</td></tr>
+<tr><td><code class="long">right_click_passthrough_modifier</code></td><td><code>""</code></td><td>A key to hold so that a right-click goes to the program</td></tr>
+<tr><td><code>host_cursor</code></td><td><code>"auto"</code></td><td>Who draws the cursor: <code>"native"</code> is your terminal, <code>"drawn"</code> is Liska</td></tr>
+<tr><td><code>redraw_on_focus_gained</code></td><td><code>true</code></td><td>Draw everything again when you come back to the terminal</td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[ui.toast]</code> <span>See <a href="#notifications">Messages and sounds</a>.</span></th></tr>
+<tr><td><code>delivery</code></td><td><code>"off"</code></td><td><code>"liska"</code>, <code>"terminal"</code> or <code>"system"</code></td></tr>
+<tr><td><code>delay_seconds</code></td><td><code>1</code></td><td>Wait this long, in case the agent goes on by itself</td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[ui.toast.liska]</code> <span>Messages inside Liska.</span></th></tr>
+<tr><td><code>position</code></td><td><code>"bottom-right"</code></td><td>The corner</td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[ui.toast.clipboard]</code> <span>The short note after copying.</span></th></tr>
+<tr><td><code>enabled</code>, <code>position</code></td><td><code>true</code>, <code>"bottom-center"</code></td><td>Whether, and where</td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[ui.sound]</code> <span>Sounds from agents you are not looking at.</span></th></tr>
+<tr><td><code>enabled</code></td><td><code>true</code></td><td>Sounds</td></tr>
+<tr><td><code>path</code>, <code>done_path</code>, <code>request_path</code></td><td></td><td>Your own mp3 files: for all, for done, for needs you</td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[ui.sound.agents]</code> <span>One line for each agent, like <code>droid = "off"</code>.</span></th></tr>
+<tr><td><code>droid</code></td><td><code>"off"</code></td><td><code>"default"</code>, <code>"on"</code> or <code>"off"</code></td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[ui.sidebar.agents]</code> <span>Other lines for an agent in the panel.</span></th></tr>
+<tr><td><code>rows</code></td><td></td><td>The lines, made of <code>state_icon</code>, <code>state_text</code>, <code>workspace</code>, <code>tab</code>, <code>pane</code>, <code>agent</code>, <code>machine</code>, <code>terminal_title</code>, <code>terminal_title_stripped</code></td></tr>
+<tr><td><code>row_gap</code></td><td><code>0</code></td><td>Empty lines between</td></tr>
+<tr><td><code>rows_by_agent</code></td><td></td><td>The same for one agent, in <code class="long">[ui.sidebar.agents.rows_by_agent]</code></td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[ui.sidebar.spaces]</code> <span>Other lines in a workspace's card.</span></th></tr>
+<tr><td><code>rows</code></td><td></td><td>The lines, made of <code>state_icon</code>, <code>state_text</code>, <code>workspace</code>, <code>branch</code>, <code>git_status</code></td></tr>
+<tr><td><code>row_gap</code></td><td><code>0</code></td><td>Empty lines between cards</td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[tools]</code> <span>See <a href="#opening">Where a file opens</a>.</span></th></tr>
+<tr><td><code>editor</code></td><td><code>""</code></td><td>The editor for files you open</td></tr>
+<tr><td><code>path</code></td><td><code>""</code></td><td>Where <code>liska-tools</code> is, if not beside <code>liska</code></td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[worktrees]</code> <span>See <a href="#worktrees">One folder for each branch</a>.</span></th></tr>
+<tr><td><code>directory</code></td><td><code>"~/.liska/worktrees"</code></td><td>Where new ones go</td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[session]</code> <span>See <a href="#resume">Continue after a restart</a>.</span></th></tr>
+<tr><td><code>resume_agents_on_restore</code></td><td><code>true</code></td><td>Agents go on with their conversation</td></tr>
+<tr><td><code>startup_per_agent_delay_ms</code></td><td><code>100</code></td><td>Pause between two agents, so that they do not all start at once</td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[server]</code> <span>The part that runs your programs.</span></th></tr>
+<tr><td><code>headless_cols</code>, <code>headless_rows</code></td><td><code>120</code>, <code>40</code></td><td>The size of the panes while nobody looks</td></tr>
+<tr><td><code>allow_unelevated_clients</code></td><td><code>false</code></td><td>Windows: let a normal terminal use a Liska that runs as administrator</td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[advanced]</code></th></tr>
+<tr><td><code>scrollback_limit_bytes</code></td><td><code>10000000</code></td><td>How much each pane remembers, in bytes</td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[experimental]</code> <span>These may still change.</span></th></tr>
+<tr><td><code>pane_history</code></td><td><code>false</code></td><td>Keep the text of the panes <a href="#stop">over a stop</a></td></tr>
+<tr><td><code>allow_nested</code></td><td><code>false</code></td><td>Start Liska inside Liska</td></tr>
+<tr><td><code class="long">switch_ascii_input_source_in_prefix</code></td><td><code>false</code></td><td>After ctrl+b, change to a keyboard with Latin letters for one key (macOS, and Korean on Windows)</td></tr>
+<tr><td><code class="long">reveal_hidden_cursor_for_cjk_ime</code></td><td><code>false</code></td><td>macOS: keep the window for Chinese, Japanese and Korean input at the cursor</td></tr>
+<tr><td><code>cjk_ime_agents</code>, <code>cjk_ime_cursor_shape</code></td><td><code>[]</code>, <code>"steady_block"</code></td><td>For which agents, and with which cursor</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="commands">All commands</h3>
+<p><code>liska &lt;command&gt; --help</code> explains each one with its options.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>liska</code></td><td>Start Liska, or come back to it</td></tr>
+<tr><td><code>liska --session &lt;name&gt;</code></td><td>The same, with a session of its own</td></tr>
+<tr><td><code>liska files</code>, <code>git</code>, <code>edit</code>, <code>view</code>, <code>diff</code></td><td>The <a href="#tools">tools</a></td></tr>
+<tr><td><code>liska status</code></td><td>Versions, and whether the server runs</td></tr>
+<tr><td><code>liska server stop</code></td><td>Stop; <code>--forget</code> starts without the old windows next time</td></tr>
+<tr><td><code>liska server reload-config</code></td><td>Read the settings file again</td></tr>
+<tr><td><code>liska server agent-manifests</code></td><td>The rules that recognise agents; <code>reload-agent-manifests</code> reads your own again</td></tr>
+<tr><td><code>liska config check</code></td><td>Find mistakes in the settings file; <code>reset-keys</code> brings the standard keys back</td></tr>
+<tr><td><code>liska profiles list</code></td><td>Your shells; <code>detect</code> looks for new ones</td></tr>
+<tr><td><code>liska session</code></td><td><code>list</code>, <code>attach</code>, <code>stop</code>, <code>delete</code></td></tr>
+<tr><td><code>liska workspace</code></td><td><code>list</code>, <code>create</code>, <code>get</code>, <code>focus</code>, <code>rename</code>, <code>close</code>, <code>report-metadata</code></td></tr>
+<tr><td><code>liska worktree</code></td><td><code>list</code>, <code>create</code>, <code>open</code>, <code>remove</code></td></tr>
+<tr><td><code>liska tab</code></td><td><code>list</code>, <code>create</code>, <code>get</code>, <code>focus</code>, <code>rename</code>, <code>close</code></td></tr>
+<tr><td><code>liska pane</code></td><td>Look: <code>list</code>, <code>current</code>, <code>get</code>, <code>layout</code>, <code>process-info</code>, <code>neighbor</code>, <code>edges</code>, <code>read</code>. Change: <code>split</code>, <code>focus</code>, <code>resize</code>, <code>zoom</code>, <code>rename</code>, <code>swap</code>, <code>move</code>, <code>close</code>, <code>input</code>. Type: <code>run</code>, <code>send-text</code>, <code>send-keys</code>, <code>wait-output</code>. Tell Liska: <code>report-agent</code>, <code>report-agent-session</code>, <code>release-agent</code>, <code>report-metadata</code></td></tr>
+<tr><td><code>liska agent</code></td><td><code>list</code>, <code>get</code>, <code>focus</code>, <code>read</code>, <code>send-keys</code>, <code>rename</code>, <code>wait</code>, <code>prompt</code>, <code>start</code>, <code>attach</code>, <code>explain</code></td></tr>
+<tr><td><code>liska notification show</code></td><td>Show a message</td></tr>
+<tr><td><code>liska integration</code></td><td><code>install</code>, <code>uninstall</code>, <code>status</code></td></tr>
+<tr><td><code>liska api</code></td><td><code>snapshot</code> prints everything that is open; <code>schema</code> describes the connection for programs</td></tr>
+<tr><td><code>liska completion &lt;shell&gt;</code></td><td>Let your shell complete commands</td></tr>
+<tr><td><code>liska --default-config</code></td><td>Every setting, explained</td></tr>
+<tr><td><code>liska --skill</code></td><td>A text that teaches an agent to use Liska</td></tr>
+<tr><td><code>liska --version</code>, <code>--help</code></td><td>Version, help</td></tr>
+</tbody>
+</table></div>
+
+<h3 id="files-and-variables">Files and variables</h3>
+<p>Liska keeps its files in <code>~/.config/liska</code>, or <code>%APPDATA%\liska</code> on Windows.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>File</th><th>What is in it</th></tr></thead>
+<tbody>
+<tr><td><code>config.toml</code></td><td>Your settings</td></tr>
+<tr><td><code>session-snapshots</code></td><td>Your windows, to bring them back</td></tr>
+<tr><td><code>session-backups</code></td><td>Copies made by <code>--forget</code></td></tr>
+<tr><td><code>sessions</code></td><td>One folder for each named session</td></tr>
+<tr><td><code>liska*.log</code></td><td>What happened, for finding a fault</td></tr>
+</tbody>
+</table></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Variable</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>LISKA_CONFIG_PATH</code></td><td>Another settings file</td></tr>
+<tr><td><code>LISKA_TOOLS_PATH</code></td><td>Another <code>liska-tools</code> program</td></tr>
+<tr><td><code>LISKA_LOG</code></td><td>How much goes into the logs, like <code>liska=debug</code></td></tr>
+<tr><td><code>LISKA_DISABLE_SOUND</code></td><td>No sounds</td></tr>
+</tbody>
+</table></div>
+<p>In every pane, Liska sets <code>LISKA_ENV=1</code>, and <code>LISKA_WORKSPACE_ID</code>, <code>LISKA_TAB_ID</code> and <code>LISKA_PANE_ID</code> with the pane's own place.</p>
+
+<h3 id="update">Install by hand, update, remove</h3>
+<p><strong>Update:</strong> run the <a href="#install">install command</a> again, or <code>brew upgrade liska</code>. If Liska is running, you get the new version after <code>liska server stop</code>.</p>
+<p><strong>Install by hand:</strong> the <a href="https://github.com/liska-dev/liska/releases/latest">latest release</a> has these files.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>System</th><th>File</th></tr></thead>
+<tbody>
+<tr><td>Windows</td><td><code>liska-windows-x64.zip</code>: unpack it anywhere and run <code>liska.exe</code></td></tr>
+<tr><td>Linux</td><td><code>liska-linux-x64.tar.gz</code> or <code>liska-linux-arm64.tar.gz</code>, for any distribution</td></tr>
+<tr><td>Debian, Ubuntu</td><td>The <code>.deb</code> file: <code>sudo apt install ./liska_*.deb</code></td></tr>
+<tr><td>Fedora, openSUSE</td><td>The <code>.rpm</code> file: <code>sudo dnf install ./liska-*.rpm</code></td></tr>
+<tr><td>macOS</td><td><code>liska-macos-arm64.tar.gz</code> (Apple Silicon) or <code>liska-macos-x64.tar.gz</code> (Intel)</td></tr>
+</tbody>
+</table></div>
+<p><strong>Remove</strong>, on Windows and then elsewhere:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>&amp; ([scriptblock]::Create((irm https://liska-dev.github.io/install.ps1))) -Uninstall</code></pre></div>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>curl -fsSL https://liska-dev.github.io/install.sh | sh -s -- --uninstall</code></pre></div>
+<p>Your settings and sessions stay. <code>-Purge</code>, or <code>--purge</code>, removes them too.</p>
+
+<h3 id="help">When something is wrong</h3>
+<dl>
+<dt>Ctrl+b does nothing in my program</dt>
+<dd>Liska takes that key. Press it twice to send it on, or choose another one: <code>prefix</code> under <code>[keys]</code>.</dd>
+<dt>My old windows come back, and I do not want them</dt>
+<dd><code>liska server stop</code> keeps them on purpose. Use <code>liska server stop --forget</code>.</dd>
+<dt>I updated, and it is still the old version</dt>
+<dd>The old one is still running. <code>liska server stop</code> ends it; the next <code>liska</code> is the new one. <code>liska status</code> shows both versions.</dd>
+<dt>Windows warns me about the download</dt>
+<dd>The files are not signed yet, so SmartScreen asks before it starts a downloaded one. The install command does not have that problem.</dd>
+<dt>A setting does nothing</dt>
+<dd><code>liska config check</code> names mistakes. Then press <span class="press"><kbd>ctrl+b</kbd> <kbd>shift+r</kbd></span>, and look whether the setting stands under the right <code>[section]</code>.</dd>
+<dt>A key with alt does nothing</dt>
+<dd>Many terminals and window managers use such keys themselves. Choose another key, or turn theirs off.</dd>
+<dt>I cannot start Liska inside Liska</dt>
+<dd>That is on purpose: use a new tab or workspace. If you need it, set <code>allow_nested = true</code> under <code>[experimental]</code>.</dd>
+<dt>I cannot mark text the way my terminal does</dt>
+<dd>Hold <kbd>shift</kbd> while you drag, or set <code>mouse_capture = false</code> under <code>[ui]</code>.</dd>
+<dt>An agent has the wrong circle</dt>
+<dd><code>liska agent explain</code> with the pane's name tells why. <a href="#integrations">Connecting the agent</a> makes it more exact.</dd>
+<dt>Something else</dt>
+<dd>Look into the <a href="#files-and-variables">logs</a>, and <a href="https://github.com/liska-dev/liska/issues">tell us on GitHub</a> what you did and what happened.</dd>
+</dl>
+<p>Not in Liska for now: floating panes, plugins, other computers, and push or pull from the git tool. On macOS nobody has tried it yet. The <a href="https://github.com/liska-dev/liska/blob/main/future-feature.md">plans and known faults</a> are on GitHub.</p>
+</section>
+</main>
+</div>
+
+<footer class="band foot">
+  <img src="../assets/logo.svg" alt="" width="72" height="72">
+  <p>Something is missing or wrong here? <a href="https://github.com/liska-dev/liska/issues">Tell us on GitHub</a>. Liska is open source under the <a href="https://github.com/liska-dev/liska/blob/main/LICENSE">Apache License 2.0</a>.</p>
+  <p class="small">This page sets no cookies and loads nothing from anywhere else. Set in <a href="https://github.com/arrowtype/recursive">Recursive</a>.</p>
+</footer>
+
+<script src="../page.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

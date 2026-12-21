@@ -1,0 +1,55 @@
+/* The tutorial. Colours, type and everything shared come from ../style.css. */
+html { scroll-behavior: auto; } /* the page is long: a jump, not a ride */
+.book { display: grid; grid-template-columns: 264px minmax(0, 860px); justify-content: center; gap: clamp(32px, 5vw, 88px); padding: 24px max(5vw, 16px) 96px; }
+.bar nav [aria-current] { color: var(--ink); background: var(--raised); }
+
+.toc { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 88px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--frame) transparent; padding: 12px 4px 24px; font-size: 15px; }
+.toc summary { display: none; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc nav > ul > li { margin-bottom: 4px; } .toc nav > ul > li > a { font-weight: 700; color: var(--ink); }
+.toc a { display: block; padding: 5px 12px; color: var(--soft); text-decoration: none; border-radius: 8px; line-height: 1.35; }
+.toc a:hover { background: var(--raised); color: var(--ink); }
+.toc a.here { background: var(--accent); color: var(--on-accent); }
+.toc li li a { padding-left: 24px; }
+/* Only the chapter you read shows its sections; without the script, all do. */
+.toc.follows li ul { display: none; } .toc.follows li.open ul { display: block; margin-bottom: 8px; }
+
+.book h1 { margin-top: 20px; }
+.lead { font-size: 20px; color: var(--soft); max-width: 56ch; }
+.book section { margin-top: 88px; } .book h1 ~ section:first-of-type { margin-top: 56px; }
+.book h2 { margin-bottom: 20px; }
+.book h3 { font-size: 25px; margin: 56px 0 12px; scroll-margin-top: 0; } .book h2 + h3 { margin-top: 0; }
+.book p, .book main > section > ul, .book main > section > ol { max-width: 68ch; }
+.book main section > ul:not(.states), .book main section > ol { margin: 0 0 20px; padding-left: 26px; }
+.book main section > ul:not(.states) li, .book main section > ol li { margin-bottom: 9px; } .book main li::marker { color: var(--accent); } .book main ol li::marker { font-weight: 700; }
+.book main code { background: var(--raised); border-radius: 5px; padding: 1px 6px; font-size: .92em; overflow-wrap: anywhere; } .book main :not(pre) > code:not(.long) { white-space: nowrap; }
+.book kbd { min-width: 28px; padding: 0 7px; font-size: .86em; line-height: 1.55; background: var(--term); white-space: nowrap; } .press { white-space: nowrap; }
+.note { background: var(--dusk); border-radius: 12px; padding: 14px 20px; }
+
+.book figure { margin: 26px 0 36px; } .book figure img { width: 100%; border-radius: 12px; box-shadow: 0 0 0 1.5px var(--frame); }
+.book figure > a { display: block; border-radius: 12px; cursor: zoom-in; } .book figure.phone > a { width: min(100%, 420px); }
+.book figcaption { max-width: 68ch; }
+
+.book main .code { margin: 0 0 20px; max-width: 760px; } .book main .code pre { padding: 16px 104px 16px 20px; white-space: pre-wrap; overflow-wrap: anywhere; } .book main .code pre code { background: none; padding: 0; font-size: 15px; }
+.book main .os .code { margin-bottom: 16px; }
+
+.scroll { overflow-x: auto; margin: 0 0 28px; } .book td:first-child { white-space: nowrap; width: 1%; padding-right: 32px; } .book td:last-child, .book th:last-child { padding-right: 0; }
+.book td code { white-space: normal; color: var(--ink); }
+.keylist tbody th, .setlist tbody th { padding-top: 32px; color: var(--ink); font-size: 18px; } .setlist tbody th code { font-size: 16px; color: var(--accent); background: none; padding: 0; } .setlist tbody th span { font-weight: 400; font-size: 15px; color: var(--muted); margin-left: 8px; }
+.setlist td { font-size: 16px; } .setlist td:first-child { white-space: normal; width: 35%; } .setlist td:nth-child(2) { width: 25%; } .keylist td:first-child { white-space: normal; width: 24%; } .keylist td:last-child { width: 36%; }
+.book dl { margin: 0 0 28px; } .book dt { font-weight: 700; margin-top: 18px; } .book dd { margin: 4px 0 0; color: var(--soft); max-width: 68ch; }
+
+@media (max-width: 1000px) {
+  .book { grid-template-columns: minmax(0, 860px); gap: 0; padding-top: 12px; }
+  .toc { position: static; max-height: none; padding: 0; border-radius: 12px; background: var(--dusk); }
+  .toc summary { display: block; cursor: pointer; padding: 14px 18px; font-weight: 700; } .toc nav { padding: 0 8px 14px; }
+  .toc a { padding-block: 9px; }
+}
+@media (max-width: 640px) {
+  .book h3 { font-size: 22px; margin-top: 44px; } .book section { margin-top: 64px; } .lead { font-size: 18px; }
+  .bar nav a[href="#all-settings"], .bar nav a[href="#keys"] { display: none; }
+  .book td:first-child { padding-right: 16px; white-space: normal; }
+  /* Tables with names in front: one entry below the other instead of columns. */
+  .stack thead { display: none; } .stack tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--raised); }
+  .stack :is(td, th) { display: block; width: auto !important; border: 0; padding: 3px 0; } .stack td:empty { display: none; }
+}
