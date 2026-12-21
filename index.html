@@ -91,11 +91,11 @@
 <section class="band sun">
   <h2>Light enough to leave open all day</h2>
   <dl class="figures">
-    <div><dt>to start, from nothing</dt><dd>0.06 s</dd><dd class="also">0.35 s on Windows</dd></div>
-    <div><dt>of memory, with ten panes open</dt><dd>50 MB</dd><dd class="also">51 MB on Windows</dd></div>
+    <div><dt>to start, from nothing</dt><dd>0.16 s</dd><dd class="also">0.32 s on Windows</dd></div>
+    <div><dt>of memory, with ten panes open</dt><dd>26 MB</dd><dd class="also">51 MB on Windows</dd></div>
     <div><dt>to come back to those ten panes</dt><dd>0.02 s</dd><dd class="also">0.11 s on Windows</dd></div>
   </dl>
-  <p>Large figures are Linux in WSL. Both were measured on one computer on 20 December 2026, and count Liska itself, not the programs in the panes.</p>
+  <p>Large figures are Linux in WSL. Both were measured on one computer on 21 December 2026, with the downloads of version 0.1.1, and count Liska itself, not the programs in the panes.</p>
 </section>
 
 <section class="band dusk" id="agents">
@@ -109,7 +109,7 @@
         <li><b class="t teal"><i class="dot done"></i>done</b><span>Finished, and you have not looked yet.</span></li>
         <li><b class="t green"><i class="dot idle"></i>idle</b><span>Waiting for its next task.</span></li>
       </ul>
-      <p>The card you are in is a tree of its windows, under the names of tabs you have named. Click a line to go there, from wherever you are. The other cards stay folded until you open them.</p>
+      <p>The card you are in is a tree of its windows, under the names of tabs you have named. Click a line to go there, from wherever you are. The other cards stay folded until you open them, and <b>+ new</b> at the bottom makes another workspace.</p>
     </div>
     <figure><img src="assets/tree.png" width="1794" height="936" loading="lazy" alt="Four workspaces in Liska's panel: the open one is a tree with two tabs, and the folded ones show an agent that is done, one that asks something and one that is idle"></figure>
   </div>
@@ -122,7 +122,7 @@
       <h3>Any shell you have</h3>
       <p>PowerShell, Command Prompt, Git Bash, WSL, bash, zsh. Liska finds them on the first start, and you pick one for each new pane.</p>
       <h3>Your coding agents</h3>
-      <p>Liska recognises about twenty agent programs, among them Claude Code, Codex, Gemini CLI, Copilot, Cursor and opencode.</p>
+      <p>Liska recognises more than twenty agent programs, among them Claude Code, Codex, Gemini CLI, Copilot, Cursor and opencode.</p>
       <h3>Panes you can pick up</h3>
       <p>Every pane has a frame with its name. Drag it by that name: to an edge to dock it there, to the centre to swap, or to another tab.</p>
     </div>
@@ -132,7 +132,7 @@
         <thead><tr><th>Type</th><th>To</th></tr></thead>
         <tbody>
           <tr><td><code>liska files</code></td><td>Browse, copy, move, rename and delete</td></tr>
-          <tr><td><code>liska git</code></td><td>Stage, commit and read diffs</td></tr>
+          <tr><td><code>liska git</code></td><td>Stage, commit, discard and read diffs</td></tr>
           <tr><td><code>liska edit</code></td><td>Edit with syntax colours, or in your own editor</td></tr>
           <tr><td><code>liska view</code></td><td>Read markdown, with tables and links</td></tr>
         </tbody>
@@ -141,7 +141,7 @@
   </div>
   <figure>
     <img src="assets/git.png" width="2164" height="872" loading="lazy" alt="Liska's git pane with one changed file selected, and its diff in the pane beside it">
-    <figcaption>Select a changed file and its diff opens beside it.</figcaption>
+    <figcaption>Press enter on a changed file and its diff opens beside it.</figcaption>
   </figure>
 </section>
 
@@ -187,7 +187,7 @@
         <div class="code"><button class="copy" type="button">Copy</button><pre><code>curl -fsSL https://liska-dev.github.io/install.sh | sh</code></pre></div>
         <p class="small">Or download it for <a href="https://github.com/liska-dev/liska/releases/latest/download/liska-linux-x64.tar.gz">x64</a> or <a href="https://github.com/liska-dev/liska/releases/latest/download/liska-linux-arm64.tar.gz">ARM64</a>: it runs on any distribution. Packages for Debian and Ubuntu (<code>.deb</code>) and for Fedora and openSUSE (<code>.rpm</code>) are on the <a href="https://github.com/liska-dev/liska/releases/latest">release page</a>.</p>
       </div>
-      <p class="small">The commands need no administrator rights, check the download against its checksum, and put Liska on your PATH. Run the same command again to update. How to remove it is in the <a href="https://github.com/liska-dev/liska#install">README</a>.</p>
+      <p class="small">The commands need no administrator rights, check the download against its checksum, and put Liska on your PATH. Run the same command again to update; if Liska is running, the new version starts after <code>liska server stop</code>. How to remove it is in the <a href="https://github.com/liska-dev/liska#install">README</a>.</p>
       <details class="source">
         <summary>Build it from source</summary>
         <p>You need <a href="https://rustup.rs">Rust</a> and <a href="https://ziglang.org/download/">Zig 0.16.0</a>; on Windows, also the Visual Studio Build Tools.</p>
