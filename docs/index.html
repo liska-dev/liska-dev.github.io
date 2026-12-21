@@ -681,7 +681,7 @@ panel_bg = "reset"       # the background of your terminal</code></pre></div>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code>liska config check
 liska --default-config</code></pre></div>
 <p>The first finds mistakes; the second prints every setting with an explanation. The table <a href="#all-settings">All settings</a> has them too.</p>
-<p>A mistake never stops Liska. It says so in the top row, and uses the standard value for that setting. If it cannot read the file at all, it uses the standard values for everything until you mend it.</p>
+<p>A mistake never stops Liska. It says so in the top row, and uses the standard value for that setting. If it cannot read the file at all, it keeps the settings it has, and a new start uses the standard values until you mend the file.</p>
 
 <h3 id="own-keys">Your own keys</h3>
 <p>Each action has a name, and <code>[keys]</code> gives it a key. <code>prefix+</code> means: after ctrl+b.</p>
@@ -758,10 +758,12 @@ liska notification show "Tests are green" --body den</code></pre></div>
 liska agent start helper --kind claude --pane w1:p3
 liska agent prompt helper "Write a test for den.py" --wait
 liska agent read helper --lines 40</code></pre></div>
-<p><code>start</code> needs a pane where a shell is waiting. <code>prompt --wait</code> comes back when the agent has finished or needs you. <code class="long">liska agent wait helper --until idle --until blocked</code> waits without asking anything.</p>
+<p><code>start</code> needs a pane where a shell is waiting. An agent that already runs gets a name with <code class="long">liska agent rename w1:p3 helper</code>. <code>prompt --wait</code> comes back when the agent has finished or needs you. <code class="long">liska agent wait helper --until idle --until blocked</code> waits without asking anything.</p>
 <p>To teach an agent to use Liska itself, give it the text that <code>liska --skill</code> prints.</p>
 <p>If Liska does not know your agent, or shows the wrong circle, a script can tell it:</p>
-<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska pane report-agent "$LISKA_PANE_ID" --source my-script --agent helper --state blocked --message "Which branch?"</code></pre></div>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska pane report-agent w1:p3 --source my-script --agent helper --state blocked
+liska pane report-metadata w1:p3 --source my-script --title "Which branch?"</code></pre></div>
+<p>The first sets the circle: <code>idle</code>, <code>working</code> or <code>blocked</code>, which means needs you. The second writes a line into the agent's card. A name Liska does not know counts only while a program runs in that pane.</p>
 <p><code>liska agent explain w1:p3</code> tells why an agent has the state it has.</p>
 
 <h3 id="worktree-commands">Worktrees</h3>
@@ -771,7 +773,8 @@ liska worktree remove --workspace w2</code></pre></div>
 
 <h3 id="completion">Finish commands with tab</h3>
 <p>Your shell can complete Liska's commands. For bash:</p>
-<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska completion bash &gt; ~/.local/share/bash-completion/completions/liska</code></pre></div>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>mkdir -p ~/.local/share/bash-completion/completions
+liska completion bash &gt; ~/.local/share/bash-completion/completions/liska</code></pre></div>
 <p>Others are <code>zsh</code>, <code>fish</code>, <code>powershell</code> and <code>elvish</code>.</p>
 </section>
 
