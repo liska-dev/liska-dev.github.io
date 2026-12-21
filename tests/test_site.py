@@ -240,6 +240,17 @@ def test_a_phone_gets_liskas_header_instead_of_the_panel(visit):
     assert "switch" in lines[1] and "workspaces" not in shown(page)
 
 
+def test_the_four_circles_are_drawn_next_to_the_agents_states(visit):
+    page = visit()
+    circles = page.evaluate("""() => [...document.querySelectorAll(".states .dot")].map(dot => {
+        const style = getComputedStyle(dot);
+        return [dot.className, dot.offsetWidth, style.borderRadius, style.backgroundImage + style.backgroundColor];
+    })""")
+    assert [name for name, *_ in circles] == ["dot needs", "dot working", "dot done", "dot idle"]
+    assert all(width >= 10 and radius == "50%" for _, width, radius, _ in circles), circles
+    assert len({fill for *_, fill in circles}) == 4, "each looks different"
+
+
 def test_theme_is_remembered(visit):
     page = visit()
     assert page.evaluate("getComputedStyle(document.body).backgroundColor") == "rgb(24, 24, 24)"
