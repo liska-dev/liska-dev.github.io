@@ -210,6 +210,13 @@ cp tools/target/release/liska-tools target/release/
         <li>Not in it for now: floating panes, plugins, remote machines, and push or pull from the git pane.</li>
       </ul>
       <p>Found a problem? <a href="https://github.com/liska-dev/liska/issues">Tell us on GitHub</a>.</p>
+      <h3 id="signing">Code signing policy</h3>
+      <p>The Windows files are <b>not signed yet</b>. Windows 11's Smart App Control blocks unsigned programs, so with it turned on the file manager, git, editor and viewer do not start; the Linux version inside WSL is not affected. We have applied to <a href="https://signpath.org">SignPath Foundation</a> for free code signing for open source projects.</p>
+      <ul class="plain">
+        <li>Every release file is built from the <a href="https://github.com/liska-dev/liska">public source</a> by <a href="https://github.com/liska-dev/liska/blob/main/.github/workflows/release.yml">one workflow</a> on GitHub's own machines, and listed with its checksum in <code>SHA256SUMS</code>.</li>
+        <li>Committer, reviewer and approver of releases: <a href="https://github.com/rlegnain">rlegnain</a>. Every change comes in by a pull request with tests.</li>
+        <li>Privacy: Liska will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.</li>
+      </ul>
     </div>
   </div>
 </section>

@@ -1075,6 +1075,8 @@ liska completion bash &gt; ~/.local/share/bash-completion/completions/liska</cod
 <dd>The old one is still running. <code>liska server stop</code> ends it; the next <code>liska</code> is the new one. <code>liska status</code> shows both versions.</dd>
 <dt>Windows warns me about the download</dt>
 <dd>The files are not signed yet, so SmartScreen asks before it starts a downloaded one. The install command does not have that problem.</dd>
+<dt>On Windows, the file manager or git does not start: "could not start liska-tools.exe"</dt>
+<dd>Windows 11's Smart App Control blocks programs without a signature, and Liska's are not signed yet. It cannot allow a single program. Until Liska is signed, use the Linux version inside WSL, or turn Smart App Control off, which Windows does not let you undo. See the <a href="../#signing">code signing policy</a>.</dd>
 <dt>A setting does nothing</dt>
 <dd><code>liska config check</code> names mistakes. Then press <span class="press"><kbd>ctrl+b</kbd> <kbd>shift+r</kbd></span>, and look whether the setting stands under the right <code>[section]</code>.</dd>
 <dt>A key with alt does nothing</dt>
