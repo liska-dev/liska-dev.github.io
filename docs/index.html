@@ -67,6 +67,7 @@
 <li><a href="#text">Shells and text</a>
 <ul>
 <li><a href="#shells">Choose a shell</a></li>
+<li><a href="#servers">Servers over SSH</a></li>
 <li><a href="#copy">Look back and copy</a></li>
 <li><a href="#links">Open a web address</a></li>
 <li><a href="#palette">The command palette</a></li>
@@ -374,6 +375,31 @@ name = "Notes"
 command = "/bin/bash"
 cwd = "~/notes"
 env = { EDITOR = "nvim" }</code></pre></div>
+
+<h3 id="servers">Servers over SSH</h3>
+<p>Your servers are in the same list as your shells: every <code>Host</code> in <code>~/.ssh/config</code>, on Windows <code>%USERPROFILE%\.ssh\config</code>, and in the files it includes. Choose <strong>web1 (ssh)</strong>, and the new pane runs <code>ssh web1</code>.</p>
+<figure>
+<a href="pictures/servers.png"><img src="pictures/servers.png" width="1928" height="872" loading="lazy" alt="A pane named web1 that shows a git log on the server, and below it a pane named db that lost its connection. In the panel on the left, db says not connected"></a>
+<figcaption>A pane on a server is named after it. One that lost its connection waits for <kbd>enter</kbd>.</figcaption>
+</figure>
+<p>Liska reads only the names. Your own <code>ssh</code> connects, with your keys, your ssh agent and your jump hosts, and Liska keeps no password. A server you add to the file is in the list at once.</p>
+<ul>
+<li>The connection drops? The pane stays. Press <kbd>enter</kbd> to connect again. Liska never tries by itself.</li>
+<li>After a restart, panes on servers wait for <kbd>enter</kbd>, so that they do not all ask for a password at once. Until then the panel says <strong>not connected</strong>.</li>
+<li>Leave with <code>exit</code>, and the pane closes.</li>
+<li>Typed <code>ssh web1</code> in a shell yourself? The pane is named <strong>web1</strong> as long as ssh runs.</li>
+<li>Files and git show this computer, not the server. Opened from a pane on a server, they say so.</li>
+</ul>
+<p>From a script, or from an agent:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>liska tab create --ssh web1
+liska pane split --direction down --ssh db</code></pre></div>
+<p>Does ssh ask for a password each time? Give your key to the ssh agent once. On Windows, in PowerShell as administrator:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>Set-Service ssh-agent -StartupType Automatic
+Start-Service ssh-agent</code></pre></div>
+<p>Then, on Windows and Linux, <code>ssh-add</code>. A line of your SSH file that Liska cannot read? <code>liska config check</code> names it. In the <a href="#config-file">settings file</a> you can leave the servers out of the list, or use another ssh:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>[ssh]
+hosts = false                # no servers in the list
+program = "/opt/ssh/bin/ssh" # instead of the ssh on your PATH</code></pre></div>
 
 <h3 id="copy">Look back and copy</h3>
 <p>Turn the mouse wheel over a pane to see what has scrolled away. Drag over text to mark it: it is copied as soon as you let go. A double click copies one word.</p>
@@ -970,6 +996,10 @@ liska completion bash &gt; ~/.local/share/bash-completion/completions/liska</cod
 <tr><th colspan="3" scope="rowgroup"><code>[tools]</code> <span>See <a href="#opening">Where a file opens</a>.</span></th></tr>
 <tr><td><code>editor</code></td><td><code>""</code></td><td>The editor for files you open</td></tr>
 <tr><td><code>path</code></td><td><code>""</code></td><td>Where <code>liska-tools</code> is, if not beside <code>liska</code></td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[ssh]</code> <span>See <a href="#servers">Servers over SSH</a>.</span></th></tr>
+<tr><td><code>hosts</code></td><td><code>true</code></td><td>The servers of your SSH file are in the list of shells</td></tr>
+<tr><td><code>program</code></td><td><code>"ssh"</code></td><td>The ssh that connects to them</td></tr>
 </tbody><tbody>
 <tr><th colspan="3" scope="rowgroup"><code>[worktrees]</code> <span>See <a href="#worktrees">One folder for each branch</a>.</span></th></tr>
 <tr><td><code>directory</code></td><td><code>"~/.liska/worktrees"</code></td><td>Where new ones go</td></tr>
