@@ -78,6 +78,9 @@
 <li><a href="#files">Files</a></li>
 <li><a href="#opening">Where a file opens</a></li>
 <li><a href="#git">Git</a></li>
+<li><a href="#git-select">Several files at once</a></li>
+<li><a href="#commit">Commit</a></li>
+<li><a href="#git-remote">Push, pull and branches</a></li>
 <li><a href="#edit">Edit</a></li>
 <li><a href="#view">View</a></li>
 <li><a href="#new-pane">In a pane of its own</a></li>
@@ -132,7 +135,7 @@
 <main id="main">
 <h1>The Liska tutorial</h1>
 <p class="lead">Everything Liska can do, step by step. Read the <a href="#start">first chapter</a>, and you can work with it. The rest is here for when you need it.</p>
-<p class="small">For Liska 0.1.1. The pictures are the real program; only the agents in them are stand-ins.</p>
+<p class="small">For Liska 0.1.3. The pictures are the real program; only the agents in them are stand-ins.</p>
 
 <section aria-labelledby="start">
 <h2 id="start">Start here</h2>
@@ -176,7 +179,7 @@
 </figure>
 <ol>
 <li><strong>The panel</strong> lists your workspaces, one card for each. When an agent waits for an answer, the top line says how many; click it to go to the next one.</li>
-<li><strong>The card you are in</strong> has a bright frame. Under its name is a tree of its tabs and windows. Click a line to go there.</li>
+<li><strong>The card you are in</strong> has a bright frame. Under its name is a tree of its tabs and windows. Click a line to go there. An icon says what runs in each window: <code>$</code> a shell like bash, Git Bash or WSL, <code>&gt;</code> PowerShell or Command Prompt, <code>↔</code> a server, <code>±</code> git, <code>≡</code> the file manager, <code>¶</code> the editor or the viewer, <code>≠</code> a diff. An agent has the circle of its state instead.</li>
 <li><strong>The other cards</strong> are folded. A red card has an agent that needs you.</li>
 <li><strong>The bottom line</strong> makes a new workspace, opens the menu, and folds the panel away with <code>«</code>.</li>
 <li><strong>Tabs.</strong> The orange one is open. <code>+</code> makes another.</li>
@@ -500,33 +503,88 @@ program = "/opt/ssh/bin/ssh" # instead of the ssh on your PATH</code></pre></div
 editor = "nvim"          # "builtin" always takes Liska's own</code></pre></div>
 
 <h3 id="git">Git</h3>
-<p>The git tool shows the changed files of the project. <kbd>enter</kbd> on a file opens what changed beside it.</p>
+<p>The git tool shows the changed files of the project, in lists as VS Code's Source Control has them. <kbd>enter</kbd> on a file opens what changed beside it.</p>
 <figure>
-<a href="pictures/git.png"><img src="pictures/git.png" width="2164" height="872" loading="lazy" alt="The git tool with one file not staged and one staged; the change of the second is shown beside it"></a>
+<a href="pictures/git.png"><img src="pictures/git.png" width="2164" height="872" loading="lazy" alt="The git tool with one staged file and one new file; the change of the staged one is shown beside it"></a>
 <figcaption>Red lines went away, green lines are new.</figcaption>
 </figure>
+<ul>
+<li><strong>Staged Changes</strong> go into the next commit, <strong>Changes</strong> do not yet, and <strong>Merge Changes</strong> are files with conflicts, while a merge waits.</li>
+<li>Each file ends with a letter: <code>M</code> changed, <code>A</code> added, <code>D</code> deleted, <code>R</code> renamed, <code>U</code> new, <code>!</code> a conflict.</li>
+<li>A folder of new files only is one line that says how many it holds, like <code>/.claude · 12 files</code>. <kbd>t</kbd> shows a flat list instead of the tree.</li>
+<li>Each list's header has small buttons: <code>[+]</code> stages all of it, <code>[×]</code> throws its changes away, <code>[−]</code> takes it out again. The row of the cursor has them too, and <code>[¶]</code> edits the file.</li>
+</ul>
 <div class="scroll"><table>
 <thead><tr><th>Key</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><kbd>s</kbd></td><td>Stage: the file goes into the next commit</td></tr>
 <tr><td><kbd>u</kbd></td><td>Take it out again</td></tr>
+<tr><td><kbd>d</kbd></td><td>Throw the changes away, after a question; <kbd>backspace</kbd> too</td></tr>
+<tr><td><kbd>i</kbd></td><td>Add new files to <code>.gitignore</code></td></tr>
 <tr><td><kbd>enter</kbd></td><td>Show what changed</td></tr>
-<tr><td><kbd>backspace</kbd></td><td>Throw the changes away, after a question</td></tr>
 <tr><td><kbd>e</kbd></td><td>Edit the file</td></tr>
-<tr><td><kbd>space</kbd></td><td>Details</td></tr>
-<tr><td><kbd>tab</kbd></td><td>To the buttons at the bottom</td></tr>
+<tr><td><kbd>c</kbd></td><td>Write the commit message</td></tr>
+<tr><td><kbd>p</kbd></td><td>The remote: push, pull, sync</td></tr>
+<tr><td><kbd>b</kbd></td><td>Switch to another branch, or make one</td></tr>
+<tr><td><kbd>m</kbd></td><td>More: stage all, the stash, a flat list and the rest</td></tr>
+<tr><td><kbd>F12</kbd></td><td>Details of the file</td></tr>
 <tr><td><kbd>ctrl+r</kbd></td><td>Read the status again</td></tr>
 </tbody>
 </table></div>
-<p><strong>To commit:</strong> stage the files, press <kbd>tab</kbd> until <strong>Commit</strong> is marked, and press <kbd>enter</kbd>. Write your message, then go to <strong>Commit</strong> with <kbd>tab</kbd>.</p>
-<figure>
-<a href="pictures/git-commit.png"><img src="pictures/git-commit.png" width="1928" height="936" loading="lazy" alt="A box for the message, with the title Commit 2 files to den (main)"></a>
-<figcaption>The title says how many files go to which branch.</figcaption>
-</figure>
-<p>At the top are the project and its branch, and how many commits you are ahead (<code>↑</code>) and behind (<code>↓</code>). Click the branch to see how far another one is; this only looks and does not switch to it. Pushing, pulling and the history are not in this tool: use <code>git push</code>, <code>git pull</code> and <code>git log</code> in a shell.</p>
+<p>The bottom row shows the main keys as buttons, and a right-click on a file opens its menu. Throwing changes away always asks first, and more strongly for a new file: it is not in git, so it is lost for good.</p>
 <p>To see one file's change without the list:</p>
 <div class="code"><button class="copy" type="button">Copy</button><pre><code>liska diff notes.md
 liska diff notes.md --staged</code></pre></div>
+
+<h3 id="git-select">Several files at once</h3>
+<p>Choose files with <kbd>space</kbd>, <span class="press"><kbd>shift</kbd> <kbd>↑</kbd></span> and <span class="press"><kbd>shift</kbd> <kbd>↓</kbd></span>, or <kbd>ctrl+click</kbd>; <kbd>ctrl+a</kbd> takes them all, <kbd>esc</kbd> none. A chosen file is marked <code>+</code>, and the keys act on all of them. A folder or a list's header stands for all its files.</p>
+<figure>
+<a href="pictures/git-select.png"><img src="pictures/git-select.png" width="1928" height="808" loading="lazy" alt="The git tool with two files chosen; the bottom row offers to stage 2, discard 2 or ignore 1"></a>
+<figcaption>The bottom row counts what each key would take.</figcaption>
+</figure>
+
+<h3 id="commit">Commit</h3>
+<p>The message box is at the top. Press <kbd>c</kbd> or click it, write the message, and commit with <kbd>ctrl+enter</kbd>, or with the <code>[√ Commit ▾]</code> button. <kbd>enter</kbd> starts a new line, <kbd>esc</kbd> leaves the box and keeps what you wrote.</p>
+<figure>
+<a href="pictures/git-commit.png"><img src="pictures/git-commit.png" width="1928" height="936" loading="lazy" alt="The git tool with a message in the box at the top and two staged files under it"></a>
+<figcaption>In a narrow pane, writing gets the whole tab.</figcaption>
+</figure>
+<ul>
+<li><strong>Nothing staged?</strong> Commit asks, then stages the chosen files, or all the changes, and commits.</li>
+<li><kbd>↑</kbd> in the empty box brings back your last messages.</li>
+<li>The <code>▾</code> beside the button has <strong>Commit &amp; Push</strong>, <strong>Commit &amp; Sync</strong>, and <strong>Amend last commit</strong>. Amending a commit that is pushed already asks first.</li>
+</ul>
+
+<h3 id="git-remote">Push, pull and branches</h3>
+<p>Press <kbd>p</kbd>, then one more key. No single key reaches the remote, so a slip cannot push.</p>
+<figure>
+<a href="pictures/git-remote.png"><img src="pictures/git-remote.png" width="1928" height="808" loading="lazy" alt="The git tool with the remote menu open: sync, pull, push and fetch, each with its key"></a>
+<figcaption><code>[Sync ↑1]</code> at the top right: one commit to push.</figcaption>
+</figure>
+<div class="scroll"><table>
+<thead><tr><th>Keys</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><span class="press"><kbd>p</kbd> <kbd>s</kbd></span> or <span class="press"><kbd>p</kbd> <kbd>enter</kbd></span></td><td>Sync: pull, then push</td></tr>
+<tr><td><span class="press"><kbd>p</kbd> <kbd>d</kbd></span></td><td>Pull: get the commits of others</td></tr>
+<tr><td><span class="press"><kbd>p</kbd> <kbd>u</kbd></span></td><td>Push: send yours</td></tr>
+<tr><td><kbd>f</kbd></td><td>Fetch: see what waits, without taking it</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>The button at the top right does the same: <code>[Sync ↓1 ↑2]</code> says how many commits wait and how many you are ahead. A new branch shows <code>[Publish]</code>, which pushes it and makes it follow the remote.</li>
+<li>While it runs, the bottom row says <code>Pushing… 3 s · esc cancels</code>.</li>
+<li>A pull with conflicts puts them in <strong>Merge Changes</strong>. Fix and stage them, then commit, or click <code>[Abort merge]</code>.</li>
+</ul>
+<p><strong>Signing in</strong> is git's own: your SSH keys and agent, or the user name and password git keeps for you (Git Credential Manager on Windows). Liska never sees a password. When git needs to ask you something, the tool offers <code>[Run in a shell pane]</code>: a shell opens below, runs the command, and git asks there. After that it remembers, and the tool can do it again.</p>
+<p>A project's own settings can name a program for git, as this does, without <code>--global</code>:</p>
+<div class="code"><button class="copy" type="button">Copy</button><pre><code>git config core.sshCommand "ssh -i ~/.ssh/work"</code></pre></div>
+<p>The tool shows such a setting and asks once before using it, so a project you downloaded cannot run a program without you seeing it.</p>
+<p><strong>Branches:</strong> <kbd>b</kbd> opens the list. Pick one to switch to it. Type a name no branch has, and <code>+ Create branch</code> makes it and switches to it; your changes come along.</p>
+<figure>
+<a href="pictures/git-branches.png"><img src="pictures/git-branches.png" width="1928" height="808" loading="lazy" alt="The list of branches with hen typed: the branch hen-house, and a line that makes a new branch named hen"></a>
+<figcaption>A branch that matches, and a new one of the name typed.</figcaption>
+</figure>
+<p>When your changes are in the way of a switch, the tool offers <strong>Stash and switch</strong>. <kbd>m</kbd> has <strong>Stash changes</strong>, <strong>Pop stash</strong> and <strong>Apply stash</strong>. In a folder that is not a repository yet, the tool offers <code>[Initialize repository]</code>. The history is not in this tool: use <code>git log</code> in a shell.</p>
 
 <h3 id="edit">Edit</h3>
 <figure>
@@ -941,6 +999,7 @@ liska completion bash &gt; ~/.local/share/bash-completion/completions/liska</cod
 <tr><td><code>sidebar_min_width</code>, <code>sidebar_max_width</code></td><td><code>18</code>, <code>36</code></td><td>How far you can drag it</td></tr>
 <tr><td><code>sidebar_start_collapsed</code></td><td><code>false</code></td><td>Start with the narrow strip</td></tr>
 <tr><td><code>sidebar_collapsed_mode</code></td><td><code>"compact"</code></td><td><code>"hidden"</code> shows no strip at all</td></tr>
+<tr><td><code>icons</code></td><td><code>"symbols"</code></td><td>The icons of the windows in the panel: <code>"nerd"</code> shows pictures if your terminal has a Nerd Font, <code>"off"</code> none</td></tr>
 <tr><td><code>sidebar_auto_collapse_width</code></td><td><code>90</code></td><td>Narrower than this, the panel is a strip; <code>0</code> turns that off</td></tr>
 <tr><td><code>mobile_width_threshold</code></td><td><code>64</code></td><td>At this width or less, Liska looks as <a href="#phone">on a phone</a></td></tr>
 <tr><td><code>pane_borders</code></td><td><code>"always"</code></td><td><code>"auto"</code> frames only split panes, <code>"off"</code> none</td></tr>
@@ -1000,6 +1059,10 @@ liska completion bash &gt; ~/.local/share/bash-completion/completions/liska</cod
 <tr><th colspan="3" scope="rowgroup"><code>[ssh]</code> <span>See <a href="#servers">Servers over SSH</a>.</span></th></tr>
 <tr><td><code>hosts</code></td><td><code>true</code></td><td>The servers of your SSH file are in the list of shells</td></tr>
 <tr><td><code>program</code></td><td><code>"ssh"</code></td><td>The ssh that connects to them</td></tr>
+</tbody><tbody>
+<tr><th colspan="3" scope="rowgroup"><code>[git]</code> <span>See <a href="#git">Git</a>.</span></th></tr>
+<tr><td><code>untracked</code></td><td><code>"mixed"</code></td><td>Where new files are listed: in Changes, marked <code>U</code>; <code>"separate"</code> in a list of their own; <code>"hidden"</code> not at all</td></tr>
+<tr><td><code>autofetch</code></td><td><code>0</code></td><td>Minutes between the fetches the git tool makes by itself, to keep its counts up to date; <code>0</code> makes none</td></tr>
 </tbody><tbody>
 <tr><th colspan="3" scope="rowgroup"><code>[worktrees]</code> <span>See <a href="#worktrees">One folder for each branch</a>.</span></th></tr>
 <tr><td><code>directory</code></td><td><code>"~/.liska/worktrees"</code></td><td>Where new ones go</td></tr>

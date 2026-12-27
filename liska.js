@@ -17,6 +17,8 @@
 
   const ICON = { blocked: "●", working: "◐", done: "◉", idle: "○" };
   const COLOUR = { blocked: "red", working: "yellow", done: "teal", idle: "green" };
+  // The icon of what runs in a window without an agent, as Liska's panel has it.
+  const KIND = { bash: ["$", "overlay1"], files: ["≡", "yellow"], view: ["¶", "mauve"] };
   const URGENT = ["blocked", "done", "working", "idle"];
 
   let cols = 120, rows = 30, cells = [], marks = [], S, timer, cursor = true;
@@ -233,6 +235,7 @@
       let x = 3;
       if (item.note) { put(x, row, item.note, "overlay0", b); return; }
       if (item.agent) { put(x, row, ICON[item.agent], COLOUR[item.agent], b); x += 2; }
+      else if (KIND[item.name]) { put(x, row, KIND[item.name][0], KIND[item.name][1], b); x += 2; }
       put(x, row, item.name, item.current ? "text" : "subtext0", b, item.current ? 1 : 0);
       if (item.go) mark({ key: `go-${item.go}`, x: 2, y: row, w: SIDE - 4, label: `Go to ${item.go}`, data: { go: item.go }, current: item.current, agent: item.agent });
     });
